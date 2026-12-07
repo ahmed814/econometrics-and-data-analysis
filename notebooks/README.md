@@ -18,6 +18,7 @@
 | `ch14_limited_dependent/` | 14: النماذج المحدودة: Logit و Tobit | [`14_logit_tobit_arab_data.ipynb`](ch14_limited_dependent/14_logit_tobit_arab_data.ipynb) |
 | `ch15_clustering_bootstrap/` | 15: التجميع والبوتبسترب | [`15_clustering_bootstrap_arab_panel.ipynb`](ch15_clustering_bootstrap/15_clustering_bootstrap_arab_panel.ipynb) |
 | `ch16_ml_econometrics/` | 16: التعلم الآلي للاقتصاد القياسي | [`16_ml_for_econometrics_arab_panel.ipynb`](ch16_ml_econometrics/16_ml_for_econometrics_arab_panel.ipynb) |
+| `ch17_regularisation_selection/` | 17: التنظيم واختيار المتغيرات | [`17_regularisation_selection_arab_panel.ipynb`](ch17_regularisation_selection/17_regularisation_selection_arab_panel.ipynb) |
 | `solved/` | تمارين محلولة من الطلبة | كل دفتر في مجلد فصله |
 
 كل دفتر يعمل بلا إنترنت، ويقرأ بياناته من `datasets/`. طريقة التشغيل في [README الرئيسي](../README.md)، وقواعد الكتابة في [`docs/notebook-guide.md`](../docs/notebook-guide.md).
