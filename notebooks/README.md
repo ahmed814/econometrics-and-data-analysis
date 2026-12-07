@@ -22,6 +22,7 @@
 | `ch18_trees_boosting/` | 18: الأشجار والتعزيز | [`18_trees_boosting_arab_panel.ipynb`](ch18_trees_boosting/18_trees_boosting_arab_panel.ipynb) |
 | `ch19_out_of_sample_evaluation/` | 19: التقييم خارج العينة | [`19_out_of_sample_evaluation_arab_panel.ipynb`](ch19_out_of_sample_evaluation/19_out_of_sample_evaluation_arab_panel.ipynb) |
 | `ch20_interpretation_causality/` | 20: التفسير والسببية في التعلم الآلي | [`20_interpretation_causality_arab_panel.ipynb`](ch20_interpretation_causality/20_interpretation_causality_arab_panel.ipynb) |
+| `ch21_ml_time_series/` | 21: السلاسل الزمنية بالتعلم الآلي | [`21_ml_time_series_brent.ipynb`](ch21_ml_time_series/21_ml_time_series_brent.ipynb) |
 | `solved/` | تمارين محلولة من الطلبة | كل دفتر في مجلد فصله |
 
 كل دفتر يعمل بلا إنترنت، ويقرأ بياناته من `datasets/`. طريقة التشغيل في [README الرئيسي](../README.md)، وقواعد الكتابة في [`docs/notebook-guide.md`](../docs/notebook-guide.md).
