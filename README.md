@@ -56,6 +56,9 @@ jupyter lab
 │   ├── egypt_macro_annual.csv
 │   └── arab_countries_cross_section.csv
 ├── docs/
+│   ├── index.html                 فهرس المرجع: سبعة أقسام مرقّمة
+│   ├── 05-applied-guide/
+│   │   └── index.html             القسم 5: الدليل التطبيقي، ستة برامج وثماني خطوات
 │   ├── data-sources.md            من أين جاءت البيانات وكيف تضيف مصدرًا
 │   └── notebook-guide.md          قواعد كتابة الدفتر
 └── notebooks/
@@ -83,21 +86,32 @@ jupyter lab
 
 المصدر: البنك الدولي، مؤشرات التنمية العالمية، بسحب بتاريخ 7 ديسمبر 2026، بموجب رخصة CC BY 4.0. المتغيرات ومصادرها بالتفصيل في [`datasets/README.md`](datasets/README.md) و[`docs/data-sources.md`](docs/data-sources.md).
 
-## خريطة الطريق
+## المرجع
 
-هذه الفصول قيد الإعداد، ومساهمات الطلبة فيها مرحّب بها. كل فصل له مجلد باسمه.
+المستودع مرجع مرقّم، لا مجموعة دفاتر متفرقة. الفهرس الكامل في [`docs/index.html`](docs/index.html)، وعلى GitHub Pages: <https://ahmed814.github.io/econometrics-and-data-analysis/docs/>
 
-| # | الفصل | المجلد |
+| # | القسم | الحالة |
 |---|-------|--------|
-| 2 | الإحصاء الوصفي واستكشاف البيانات | `notebooks/ch02_descriptive/` |
-| 4 | الانحدار الخطي المتعدد | `notebooks/ch04_multiple_regression/` |
-| 5 | اختبارات التشخيص وفروض النموذج | `notebooks/ch05_diagnostics/` |
-| 6 | المتغيرات الصورية والتفاعلات | `notebooks/ch06_dummy_variables/` |
-| 7 | السلاسل الزمنية: السكون والانحدار الزائف | `notebooks/ch07_stationarity/` |
-| 9 | نماذج VAR والمعادلات الآنية | `notebooks/ch09_var/` |
-| 10 | بيانات البانل | `notebooks/ch10_panel_data/` |
-| 11 | النماذج ذات المتغير التابع الثنائي | `notebooks/ch11_binary_choice/` |
-| 12 | تطبيقات على الاقتصاد المصري | `notebooks/ch12_egypt_applications/` |
+| — | الدليل التطبيقي (قسم مستقل): EViews وStata وSPSS وR وPython وGretl في مسار من ثماني خطوات، مع طباعة PDF | [متاح](docs/05-applied-guide/index.html) |
+| 1 | الجزء الأول — الأساسيات: فصول 1–6 | الفصول 1 و3 جاهزة |
+| 2 | الجزء الثاني — الزمني واللوحي: فصول 7–11 | الفصل 8 جاهز |
+| 3 | الجزء الثالث — السببية: فصول 12–15 | قيد الإعداد |
+| 4 | الجزء الرابع — الذكاء الاصطناعي في تحليل البيانات: فصول 16–23 | قيد الإعداد |
+| 5 | الجزء الخامس — الممارسة: فصول 24–25 | قيد الإعداد |
+
+الأجزاء والفصول غير المكتوبة تظهر في الفهرس بعناوينها ومواضعها فقط، دون روابط إلى صفحات غير موجودة.
+
+## خريطة الفصول
+
+خمسة وعشرون فصلًا في خمسة أجزاء. الفصول 1 و3 و8 جاهزة كدفاتر، والباقي قيد الإعداد ولمساهمات الطلبة فيه مرحّب بها. كل فصل له مجلد باسمه.
+
+| الجزء | الفصول | الحالة |
+|-------|--------|--------|
+| الأول · الأساسيات | 1 البيانات في الاقتصاد القياسي · 2 الاستدلال الإحصائي والتوزيعات · 3 الانحدار الخطي البسيط · 4 الانحدار المتعدد · 5 المتغيرات الوهمية والتفاعلات · 6 التغاير غير المتجانس والأخطاء المعيارية | 1 و3 جاهزان |
+| الثاني · الزمني واللوحي | 7 الارتباط الذاتي والسلاسل الزمنية · 8 التكامل المشترك ونموذج ARDL · 9 البيانات اللوحية FE/RE/Hausman · 10 GMM الديناميكي · 11 الاقتصاد القياسي المالي GARCH | 8 جاهز |
+| الثالث · السببية | 12 المتغيرات الآلية و2SLS · 13 DiD و RDD والتحكم الصناعي ودراسة الأحداث · 14 Logit و Tobit · 15 clustering و bootstrap | قيد الإعداد |
+| الرابع · الذكاء الاصطناعي | 16 مقدمة في التعلم الآلي وتقييمه · 17 التنظيم واختيار المتغيرات · 18 الأشجار والغابات والتعزيز · 19 التقييم خارج العينة والتنبؤ · 20 التفسير والسببية · 21 السلاسل الزمنية بالتعلم الآلي · 22 النماذج اللغوية · 23 تحليل النصوص | قيد الإعداد |
+| الخامس · الممارسة | 24 تصميم المسوح والأوزان · 25 إعادة الإنتاج والشفافية وأخلاقيات الاستخدام | قيد الإعداد |
 
 ## كيف تساهم
 
@@ -137,6 +151,8 @@ Python 3.10 or newer. The notebooks have no network dependency.
 **Chapters.** See the table above: chapter 1 (data and exploration), chapter 3 (simple linear regression, Okun's law for Egypt), chapter 8 (cointegration and ARDL, FDI and unemployment in Egypt). Chapters 2, 4–7 and 9–12 are on the roadmap and open for contributions.
 
 **Data.** `datasets/egypt_macro_annual.csv` (Egypt, annual, 1990–2025) and `datasets/arab_countries_cross_section.csv` (22 Arab countries, latest available year per indicator). Source: World Bank World Development Indicators, retrieved 7 December 2026, CC BY 4.0. Variable definitions and indicator codes: `datasets/README.md`.
+
+**Reference.** The repository is organised as a reference under `docs/`, indexed at `docs/index.html` (Pages: <https://ahmed814.github.io/econometrics-and-data-analysis/docs/>). It has five parts and 25 chapters, plus one standalone section: the applied guide, which is live - six programs (EViews, Stata, SPSS, R, Python, Gretl) along one eight-step path, with commands, menu paths, how to read each step's output, diagnostics and corrections, an academic write-up, and print-to-PDF for the whole guide or a single step. Chapters 1, 3 and 8 have notebooks; the other chapters are planned and listed with their titles and part only.
 
 **Contributing.** Fork, add your notebook under `notebooks/solved/chNN_slug/` named `exNN-M_topic_username.ipynb`, check it runs top to bottom, open a pull request. Full rules in `CONTRIBUTING.md` (Arabic).
 
