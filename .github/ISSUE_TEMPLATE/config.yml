@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: قواعد المساهمة
+    url: https://github.com/ahmed814/econometrics-and-data-analysis/blob/main/CONTRIBUTING.md
+    about: اقرأ طريقة إضافة تمرين محلول أو دفتر جديد قبل أن تفتح pull request.
