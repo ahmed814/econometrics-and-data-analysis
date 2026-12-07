@@ -20,6 +20,7 @@
 | `ch16_ml_econometrics/` | 16: التعلم الآلي للاقتصاد القياسي | [`16_ml_for_econometrics_arab_panel.ipynb`](ch16_ml_econometrics/16_ml_for_econometrics_arab_panel.ipynb) |
 | `ch17_regularisation_selection/` | 17: التنظيم واختيار المتغيرات | [`17_regularisation_selection_arab_panel.ipynb`](ch17_regularisation_selection/17_regularisation_selection_arab_panel.ipynb) |
 | `ch18_trees_boosting/` | 18: الأشجار والتعزيز | [`18_trees_boosting_arab_panel.ipynb`](ch18_trees_boosting/18_trees_boosting_arab_panel.ipynb) |
+| `ch19_out_of_sample_evaluation/` | 19: التقييم خارج العينة | [`19_out_of_sample_evaluation_arab_panel.ipynb`](ch19_out_of_sample_evaluation/19_out_of_sample_evaluation_arab_panel.ipynb) |
 | `solved/` | تمارين محلولة من الطلبة | كل دفتر في مجلد فصله |
 
 كل دفتر يعمل بلا إنترنت، ويقرأ بياناته من `datasets/`. طريقة التشغيل في [README الرئيسي](../README.md)، وقواعد الكتابة في [`docs/notebook-guide.md`](../docs/notebook-guide.md).
