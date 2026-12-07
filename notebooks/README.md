@@ -1,0 +1,10 @@
+# الدفاتر
+
+| المجلد | الفصل | الدفتر |
+|--------|-------|--------|
+| `ch01_introduction/` | 1: البيانات في الاقتصاد القياسي | [`01_exploring_egypt_macro.ipynb`](ch01_introduction/01_exploring_egypt_macro.ipynb) |
+| `ch03_simple_regression/` | 3: الانحدار الخطي البسيط | [`03_okun_law_egypt.ipynb`](ch03_simple_regression/03_okun_law_egypt.ipynb) |
+| `ch08_cointegration/` | 8: التكامل المشترك ونموذج ARDL | [`08_ardl_fdi_unemployment.ipynb`](ch08_cointegration/08_ardl_fdi_unemployment.ipynb) |
+| `solved/` | تمارين محلولة من الطلبة | كل دفتر في مجلد فصله |
+
+كل دفتر يعمل بلا إنترنت، ويقرأ بياناته من `datasets/`. طريقة التشغيل في [README الرئيسي](../README.md)، وقواعد الكتابة في [`docs/notebook-guide.md`](../docs/notebook-guide.md).
