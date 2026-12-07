@@ -16,6 +16,7 @@
 | `ch12_iv_2sls/` | 12: المتغيرات الآلية و2SLS | [`12_iv_2sls_arab_data.ipynb`](ch12_iv_2sls/12_iv_2sls_arab_data.ipynb) |
 | `ch13_causal_design/` | 13: الاستدلال السببي: DiD و RDD والتحكم الصناعي | [`13_did_rdd_scm_arab_data.ipynb`](ch13_causal_design/13_did_rdd_scm_arab_data.ipynb) |
 | `ch14_limited_dependent/` | 14: النماذج المحدودة: Logit و Tobit | [`14_logit_tobit_arab_data.ipynb`](ch14_limited_dependent/14_logit_tobit_arab_data.ipynb) |
+| `ch15_clustering_bootstrap/` | 15: التجميع والبوتبسترب | [`15_clustering_bootstrap_arab_panel.ipynb`](ch15_clustering_bootstrap/15_clustering_bootstrap_arab_panel.ipynb) |
 | `solved/` | تمارين محلولة من الطلبة | كل دفتر في مجلد فصله |
 
 كل دفتر يعمل بلا إنترنت، ويقرأ بياناته من `datasets/`. طريقة التشغيل في [README الرئيسي](../README.md)، وقواعد الكتابة في [`docs/notebook-guide.md`](../docs/notebook-guide.md).
