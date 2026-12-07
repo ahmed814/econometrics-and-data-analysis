@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>المرجع — الاقتصاد القياسي وتحليل البيانات</title>
+<meta name="description" content="فهرس المرجع: خمسة أجزاء وخمسة وعشرون فصلًا في الاقتصاد القياسي والذكاء الاصطناعي في تحليل البيانات، مع قسم مستقل للدليل التطبيقي في ستة برامج.">
+<link rel="canonical" href="https://ahmed814.github.io/econometrics-and-data-analysis/docs/">
+<style>
+  :root { --bg:#fbfaf7; --surface:#fff; --ink:#17222b; --muted:#5d6b76; --line:#e2ded6;
+    --accent:#14507a; --accent-soft:#e8eff5; --gold:#a2762a; --ok:#1f6b47; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#11171c; --surface:#18212a; --ink:#eef2f5; --muted:#a2b0bb; --line:#2a3641;
+      --accent:#7db6dd; --accent-soft:#1d2c38; --gold:#d4a95c; --ok:#7fd0a5; }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Segoe UI","Noto Naskh Arabic","Geeza Pro",Tahoma,system-ui,sans-serif;
+    line-height:1.8; font-size:17px; }
+  .wrap { max-width:920px; margin:0 auto; padding:0 22px; }
+  header { border-bottom:1px solid var(--line);
+    background:linear-gradient(180deg,var(--accent-soft),transparent); padding:48px 0 34px; }
+  .kicker { margin:0 0 10px; color:var(--gold); font-size:0.82rem; letter-spacing:0.04em; font-weight:600; }
+  h1 { margin:0 0 12px; font-size:1.95rem; line-height:1.35; }
+  .lede { margin:0; color:var(--muted); font-size:1.02rem; max-width:46em; }
+  main { padding:34px 0 20px; }
+  h2 { font-size:1.26rem; margin:34px 0 6px; padding-bottom:9px; border-bottom:2px solid var(--line); }
+  .section-note { color:var(--muted); font-size:0.94rem; margin:10px 0 18px; }
+  .part { border:1px solid var(--line); border-radius:12px; background:var(--surface); padding:16px 18px; margin-bottom:14px; }
+  .part h3 { margin:0 0 4px; font-size:1.06rem; display:flex; flex-wrap:wrap; gap:10px; align-items:baseline; }
+  .num { font-family:"SF Mono",ui-monospace,Consolas,monospace; font-size:0.8rem; color:var(--gold); font-weight:700; }
+  .part p { margin:0 0 10px; color:var(--muted); font-size:0.92rem; }
+  ol.ch { margin:0; padding-inline-start:20px; font-size:0.93rem; }
+  ol.ch li { margin-bottom:4px; }
+  .badge { font-size:0.72rem; padding:1px 8px; border-radius:999px; border:1px solid var(--line); color:var(--muted); font-weight:600; }
+  .badge.done { border-color:var(--ok); color:var(--ok); }
+  .badge.live { border-color:var(--ok); color:var(--ok); }
+  a { color:var(--accent); }
+  code { font-family:"SF Mono",ui-monospace,Consolas,monospace; font-size:0.86em; direction:ltr;
+    unicode-bidi:isolate; background:var(--accent-soft); padding:1px 5px; border-radius:4px; }
+  footer { border-top:1px solid var(--line); padding:24px 0 42px; color:var(--muted); font-size:0.88rem; }
+  @media print {
+    @page { size:A4; margin:15mm; }
+    body { background:#fff; color:#000; font-size:11pt; }
+    header { background:none !important; border-bottom:1pt solid #000; padding:0 0 10pt; }
+    .part { border:1pt solid #666 !important; background:none !important; break-inside:avoid; }
+    a { color:#000 !important; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <p class="kicker">مرجع · Reference</p>
+    <h1>الاقتصاد القياسي وتحليل البيانات</h1>
+    <p class="lede">
+      خمسة أجزاء وخمسة وعشرون فصلًا، من فروض OLS وتشخيصها إلى السلاسل الزمنية والبيانات اللوحية والاستدلال
+      السببي، ثم التعلم الآلي والنماذج اللغوية في البحث الاقتصادي، وأخيرًا الممارسة وإعادة الإنتاج.
+      ومعها قسم مستقل: الدليل التطبيقي في ستة برامج.
+    </p>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <h2>قسم مستقل · الدليل التطبيقي</h2>
+  <div class="part">
+    <h3><span class="num">05</span> الدليل التطبيقي: ستة برامج، ثماني خطوات <span class="badge live">متاح</span></h3>
+    <p>EViews وStata وSPSS وR وPython وGretl في مسار واحد: الأوامر ومسارات القوائم، وقراءة مخرجات كل خطوة، والتشخيص والتصحيح، والصياغة الأكاديمية، وطباعة الدليل أو خطوة واحدة إلى PDF. الحسابات الرقمية فيه نُفِّذت في Python وحده، وأقسام البرامج الأخرى تعليمية بلا مخرجات تشغيل.</p>
+    <p><a href="05-applied-guide/">افتح الدليل ←</a></p>
+  </div>
+
+  <h2>الأجزاء والفصول</h2>
+  <p class="section-note">الفصول الثلاثة المكتوبة تُفتح بدفاترها. ما عداها مخطّط ولم يُكتب بعد، ويظهر بعنوانه وموضعه دون رابط إلى صفحة غير موجودة.</p>
+
+  <div class="part">
+    <h3><span class="num">الجزء الأول</span> الأساسيات</h3>
+    <ol class="ch">
+      <li>البيانات في الاقتصاد القياسي <span class="badge done">جاهز</span> — <a href="https://github.com/ahmed814/econometrics-and-data-analysis/blob/main/notebooks/ch01_introduction/01_exploring_egypt_macro.ipynb">الدفتر</a></li>
+      <li>الاستدلال الإحصائي والتوزيعات <span class="badge">قيد الإعداد</span></li>
+      <li>الانحدار الخطي البسيط <span class="badge done">جاهز</span> — <a href="https://github.com/ahmed814/econometrics-and-data-analysis/blob/main/notebooks/ch03_simple_regression/03_okun_law_egypt.ipynb">الدفتر</a></li>
+      <li>الانحدار المتعدد <span class="badge">قيد الإعداد</span></li>
+      <li>المتغيرات الوهمية والتفاعلات <span class="badge">قيد الإعداد</span></li>
+      <li>التغاير غير المتجانس والأخطاء المعيارية <span class="badge">قيد الإعداد</span></li>
+    </ol>
+  </div>
+
+  <div class="part">
+    <h3><span class="num">الجزء الثاني</span> الزمني واللوحي</h3>
+    <ol class="ch" start="7">
+      <li>الارتباط الذاتي والسلاسل الزمنية <span class="badge">قيد الإعداد</span></li>
+      <li>التكامل المشترك ونموذج ARDL <span class="badge done">جاهز</span> — <a href="https://github.com/ahmed814/econometrics-and-data-analysis/blob/main/notebooks/ch08_cointegration/08_ardl_fdi_unemployment.ipynb">الدفتر</a></li>
+      <li>البيانات اللوحية: FE و RE و Hausman <span class="badge">قيد الإعداد</span></li>
+      <li>GMM الديناميكي للبيانات اللوحية <span class="badge">قيد الإعداد</span></li>
+      <li>الاقتصاد القياسي المالي: GARCH والتقلب <span class="badge">قيد الإعداد</span></li>
+    </ol>
+  </div>
+
+  <div class="part">
+    <h3><span class="num">الجزء الثالث</span> السببية</h3>
+    <ol class="ch" start="12">
+      <li>المتغيرات الآلية و2SLS <span class="badge">قيد الإعداد</span></li>
+      <li>الاستدلال السببي: DiD و RDD والتحكم الصناعي ودراسة الأحداث <span class="badge">قيد الإعداد</span></li>
+      <li>النماذج المحدودة: Logit و Tobit <span class="badge">قيد الإعداد</span></li>
+      <li>الاستدلال المتين: clustering و bootstrap <span class="badge">قيد الإعداد</span></li>
+    </ol>
+  </div>
+
+  <div class="part">
+    <h3><span class="num">الجزء الرابع</span> الذكاء الاصطناعي في تحليل البيانات</h3>
+    <ol class="ch" start="16">
+      <li>مقدمة في التعلم الآلي وتقييمه <span class="badge">قيد الإعداد</span></li>
+      <li>التنظيم واختيار المتغيرات <span class="badge">قيد الإعداد</span></li>
+      <li>الأشجار والغابات والتعزيز <span class="badge">قيد الإعداد</span></li>
+      <li>التقييم خارج العينة والتنبؤ <span class="badge">قيد الإعداد</span></li>
+      <li>التفسير والسببية في التعلم الآلي <span class="badge">قيد الإعداد</span></li>
+      <li>السلاسل الزمنية بالتعلم الآلي <span class="badge">قيد الإعداد</span></li>
+      <li>النماذج اللغوية في البحث الاقتصادي <span class="badge">قيد الإعداد</span></li>
+      <li>تحليل النصوص والبيانات غير المهيكلة <span class="badge">قيد الإعداد</span></li>
+    </ol>
+  </div>
+
+  <div class="part">
+    <h3><span class="num">الجزء الخامس</span> الممارسة</h3>
+    <ol class="ch" start="24">
+      <li>تصميم المسوح والأوزان <span class="badge">قيد الإعداد</span></li>
+      <li>إعادة الإنتاج والشفافية وأخلاقيات الاستخدام <span class="badge">قيد الإعداد</span></li>
+    </ol>
+  </div>
+
+  <h2>وثائق مساندة</h2>
+  <ul>
+    <li><a href="https://github.com/ahmed814/econometrics-and-data-analysis/blob/main/datasets/README.md">قاموس المتغيرات ومصادر البيانات</a></li>
+    <li><a href="https://github.com/ahmed814/econometrics-and-data-analysis/blob/main/docs/data-sources.md">مصادر البيانات والترخيص</a></li>
+    <li><a href="https://github.com/ahmed814/econometrics-and-data-analysis/blob/main/docs/notebook-guide.md">قواعد كتابة الدفتر</a></li>
+    <li><a href="https://github.com/ahmed814/econometrics-and-data-analysis/blob/main/CONTRIBUTING.md">دليل المساهمة</a></li>
+  </ul>
+
+  <p class="section-note">الخمسة والعشرون فصلًا مخطّطة بالكامل، والمكتوب منها الآن ثلاثة دفاتر (1 و3 و8). لا روابط إلى صفحات لم تُكتب بعد.</p>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><a href="../index.html">الصفحة الرئيسية</a> · <a href="https://github.com/ahmed814/econometrics-and-data-analysis">المستودع على GitHub</a></p>
+    <p>المشرف على المستودع: د. أحمد صلاح · <bdi>ahmed814</bdi> · الكود تحت رخصة MIT.</p>
+  </div>
+</footer>
+
+</body>
+</html>
