@@ -78,6 +78,7 @@ jupyter lab
     ├── ch11_garch/
     ├── ch12_iv_2sls/
     ├── ch13_causal_design/
+    ├── ch14_limited_dependent/
     └── solved/                    تمارين الطلبة المحلولة
 ```
 
@@ -98,6 +99,7 @@ jupyter lab
 | 11 | الاقتصاد القياسي المالي: GARCH والتقلب | [`notebooks/ch11_garch/11_garch_volatility_brent.ipynb`](notebooks/ch11_garch/11_garch_volatility_brent.ipynb) | جاهز |
 | 12 | المتغيرات الآلية و2SLS | [`notebooks/ch12_iv_2sls/12_iv_2sls_arab_data.ipynb`](notebooks/ch12_iv_2sls/12_iv_2sls_arab_data.ipynb) | جاهز |
 | 13 | الاستدلال السببي: DiD و RDD والتحكم الصناعي | [`notebooks/ch13_causal_design/13_did_rdd_scm_arab_data.ipynb`](notebooks/ch13_causal_design/13_did_rdd_scm_arab_data.ipynb) | جاهز |
+| 14 | النماذج المحدودة: Logit و Tobit | [`notebooks/ch14_limited_dependent/14_logit_tobit_arab_data.ipynb`](notebooks/ch14_limited_dependent/14_logit_tobit_arab_data.ipynb) | جاهز |
 
 ## البيانات
 
@@ -119,7 +121,7 @@ jupyter lab
 | — | الدليل التطبيقي (قسم مستقل): EViews وStata وSPSS وR وPython وGretl في مسار من ثماني خطوات، مع طباعة PDF | [متاح](docs/05-applied-guide/index.html) |
 | 1 | الجزء الأول — الأساسيات: فصول 1–6 | الفصول 1 إلى 6 جاهزة |
 | 2 | الجزء الثاني — الزمني واللوحي: فصول 7–11 | الفصول 7 و8 و9 و10 و11 جاهزة |
-| 3 | الجزء الثالث — السببية: فصول 12–15 | الفصلان 12 و13 جاهزان |
+| 3 | الجزء الثالث — السببية: فصول 12–15 | الفصول 12 و13 و14 جاهزة |
 | 4 | الجزء الرابع — الذكاء الاصطناعي في تحليل البيانات: فصول 16–23 | قيد الإعداد |
 | 5 | الجزء الخامس — الممارسة: فصول 24–25 | قيد الإعداد |
 
@@ -127,13 +129,13 @@ jupyter lab
 
 ## خريطة الفصول
 
-خمسة وعشرون فصلًا في خمسة أجزاء. الفصول 1 إلى 13 جاهزة كدفاتر، والباقي قيد الإعداد ولمساهمات الطلبة فيه مرحّب بها. كل فصل له مجلد باسمه.
+خمسة وعشرون فصلًا في خمسة أجزاء. الفصول 1 إلى 14 جاهزة كدفاتر، والباقي قيد الإعداد ولمساهمات الطلبة فيه مرحّب بها. كل فصل له مجلد باسمه.
 
 | الجزء | الفصول | الحالة |
 |-------|--------|--------|
 | الأول · الأساسيات | 1 البيانات في الاقتصاد القياسي · 2 الاستدلال الإحصائي والتوزيعات · 3 الانحدار الخطي البسيط · 4 الانحدار المتعدد · 5 المتغيرات الوهمية والتفاعلات · 6 التغاير غير المتجانس والأخطاء المعيارية | الفصول 1 إلى 6 جاهزة |
 | الثاني · الزمني واللوحي | 7 الارتباط الذاتي والسلاسل الزمنية · 8 التكامل المشترك ونموذج ARDL · 9 البيانات اللوحية FE/RE/Hausman · 10 GMM الديناميكي · 11 الاقتصاد القياسي المالي GARCH | 7 و8 و9 و10 و11 جاهزة |
-| الثالث · السببية | 12 المتغيرات الآلية و2SLS · 13 DiD و RDD والتحكم الصناعي ودراسة الأحداث · 14 Logit و Tobit · 15 clustering و bootstrap | الفصلان 12 و13 جاهزان |
+| الثالث · السببية | 12 المتغيرات الآلية و2SLS · 13 DiD و RDD والتحكم الصناعي ودراسة الأحداث · 14 Logit و Tobit · 15 clustering و bootstrap | الفصول 12 و13 و14 جاهزة |
 | الرابع · الذكاء الاصطناعي | 16 مقدمة في التعلم الآلي وتقييمه · 17 التنظيم واختيار المتغيرات · 18 الأشجار والغابات والتعزيز · 19 التقييم خارج العينة والتنبؤ · 20 التفسير والسببية · 21 السلاسل الزمنية بالتعلم الآلي · 22 النماذج اللغوية · 23 تحليل النصوص | قيد الإعداد |
 | الخامس · الممارسة | 24 تصميم المسوح والأوزان · 25 إعادة الإنتاج والشفافية وأخلاقيات الاستخدام | قيد الإعداد |
 
@@ -172,11 +174,11 @@ jupyter lab
 
 Python 3.10 or newer. The notebooks have no network dependency.
 
-**Chapters.** See the table above: chapter 1 (data and exploration), chapter 2 (statistical inference and distributions), chapter 3 (simple linear regression, Okun's law for Egypt), chapter 4 (multiple regression: partial effects, omitted variable bias, multicollinearity), chapter 5 (dummy variables and interactions: group comparison and structural break), chapter 6 (heteroskedasticity and robust standard errors: tests, HC0–HC3, WLS), chapter 7 (autocorrelation and time series: Durbin-Watson, Breusch-Godfrey, Newey-West, spurious regression), chapter 8 (cointegration and ARDL, FDI and unemployment in Egypt), chapter 9 (panel data: pooled OLS, fixed and random effects, Hausman test, clustered standard errors, on a new Arab country-year panel), chapter 10 (dynamic panel data: Arellano-Bond difference GMM and Blundell-Bond system GMM, AR(1)/AR(2) tests, Sargan and Hansen tests, instrument proliferation). Chapter 11 (financial econometrics: volatility on a daily Brent crude series from 1987 to 2026, stylized facts, the ARCH test, GARCH(1,1) by hand-written maximum likelihood, persistence and half-life, Student-t errors, GJR and EGARCH asymmetry, out-of-sample forecast evaluation with QLIKE, and what GARCH cannot do). Chapter 12 (instrumental variables and 2SLS: the three sources of endogeneity, the relevance and exclusion conditions, 2SLS written by hand and checked against `statsmodels`, first-stage strength with classical versus country-clustered F, the Sargan/Hansen J test, the Hausman-Wu endogeneity test, a Monte Carlo on the direction of bias, LATE, and why a valid instrument is hard to find in macro data). Chapter 13 (causal inference designs: difference-in-differences with country and year fixed effects on the 2011 shock in Egypt and Tunisia, an event study with leads and lags and a joint pre-trend test, a hand-written synthetic control with in-space placebo inference, a clearly labelled RDD simulation with bandwidth sensitivity and a density test, the staggered-treatment caveat, and a closing section on what each design cannot tell you). Chapters 14-15 are on the roadmap and open for contributions.
+**Chapters.** See the table above: chapter 1 (data and exploration), chapter 2 (statistical inference and distributions), chapter 3 (simple linear regression, Okun's law for Egypt), chapter 4 (multiple regression: partial effects, omitted variable bias, multicollinearity), chapter 5 (dummy variables and interactions: group comparison and structural break), chapter 6 (heteroskedasticity and robust standard errors: tests, HC0–HC3, WLS), chapter 7 (autocorrelation and time series: Durbin-Watson, Breusch-Godfrey, Newey-West, spurious regression), chapter 8 (cointegration and ARDL, FDI and unemployment in Egypt), chapter 9 (panel data: pooled OLS, fixed and random effects, Hausman test, clustered standard errors, on a new Arab country-year panel), chapter 10 (dynamic panel data: Arellano-Bond difference GMM and Blundell-Bond system GMM, AR(1)/AR(2) tests, Sargan and Hansen tests, instrument proliferation). Chapter 11 (financial econometrics: volatility on a daily Brent crude series from 1987 to 2026, stylized facts, the ARCH test, GARCH(1,1) by hand-written maximum likelihood, persistence and half-life, Student-t errors, GJR and EGARCH asymmetry, out-of-sample forecast evaluation with QLIKE, and what GARCH cannot do). Chapter 12 (instrumental variables and 2SLS: the three sources of endogeneity, the relevance and exclusion conditions, 2SLS written by hand and checked against `statsmodels`, first-stage strength with classical versus country-clustered F, the Sargan/Hansen J test, the Hausman-Wu endogeneity test, a Monte Carlo on the direction of bias, LATE, and why a valid instrument is hard to find in macro data). Chapter 13 (causal inference designs: difference-in-differences with country and year fixed effects on the 2011 shock in Egypt and Tunisia, an event study with leads and lags and a joint pre-trend test, a hand-written synthetic control with in-space placebo inference, a clearly labelled RDD simulation with bandwidth sensitivity and a density test, the staggered-treatment caveat, and a closing section on what each design cannot tell you). Chapter 14 (limited dependent variables: a binary collapse outcome constructed from the Arab panel, why OLS fails, the linear probability model against logit and probit, odds ratios against average and at-the-mean marginal effects, predicted probabilities across internet levels, classification with its accuracy-sensitivity trap, perfect separation, Tobit for censored data written by hand and checked against artificial censoring, and the incidental-parameters bias in fixed-effects logit shown by simulation). Chapter 15 is on the roadmap and open for contributions.
 
 **Data.** `datasets/egypt_macro_annual.csv` (Egypt, annual, 1990–2025), `datasets/arab_countries_cross_section.csv` (22 Arab countries, latest available year per indicator) and `datasets/arab_panel_annual.csv` (22 Arab countries, annual 2000–2024, five indicators). Source: World Bank World Development Indicators, retrieved 7 December 2026, CC BY 4.0. Variable definitions and indicator codes: `datasets/README.md`.
 
-**Reference.** The repository is organised as a reference under `docs/`, indexed at `docs/index.html` (Pages: <https://ahmed814.github.io/econometrics-and-data-analysis/docs/>). It has five parts and 25 chapters, plus one standalone section: the applied guide, which is live - six programs (EViews, Stata, SPSS, R, Python, Gretl) along one eight-step path, with commands, menu paths, how to read each step's output, diagnostics and corrections, an academic write-up, and print-to-PDF for the whole guide or a single step. Chapters 1 to 13 have notebooks; the other chapters are planned and listed with their titles and part only.
+**Reference.** The repository is organised as a reference under `docs/`, indexed at `docs/index.html` (Pages: <https://ahmed814.github.io/econometrics-and-data-analysis/docs/>). It has five parts and 25 chapters, plus one standalone section: the applied guide, which is live - six programs (EViews, Stata, SPSS, R, Python, Gretl) along one eight-step path, with commands, menu paths, how to read each step's output, diagnostics and corrections, an academic write-up, and print-to-PDF for the whole guide or a single step. Chapters 1 to 14 have notebooks; the other chapters are planned and listed with their titles and part only.
 
 **Contributing.** Fork, add your notebook under `notebooks/solved/chNN_slug/` named `exNN-M_topic_username.ipynb`, check it runs top to bottom, open a pull request. Full rules in `CONTRIBUTING.md` (Arabic).
 
