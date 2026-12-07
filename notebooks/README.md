@@ -5,6 +5,7 @@
 | `ch01_introduction/` | 1: البيانات في الاقتصاد القياسي | [`01_exploring_egypt_macro.ipynb`](ch01_introduction/01_exploring_egypt_macro.ipynb) |
 | `ch02_statistical_inference/` | 2: الاستدلال الإحصائي والتوزيعات | [`02_sampling_inference_egypt.ipynb`](ch02_statistical_inference/02_sampling_inference_egypt.ipynb) |
 | `ch03_simple_regression/` | 3: الانحدار الخطي البسيط | [`03_okun_law_egypt.ipynb`](ch03_simple_regression/03_okun_law_egypt.ipynb) |
+| `ch04_multiple_regression/` | 4: الانحدار المتعدد | [`04_multiple_regression_egypt_arab.ipynb`](ch04_multiple_regression/04_multiple_regression_egypt_arab.ipynb) |
 | `ch08_cointegration/` | 8: التكامل المشترك ونموذج ARDL | [`08_ardl_fdi_unemployment.ipynb`](ch08_cointegration/08_ardl_fdi_unemployment.ipynb) |
 | `solved/` | تمارين محلولة من الطلبة | كل دفتر في مجلد فصله |
 
