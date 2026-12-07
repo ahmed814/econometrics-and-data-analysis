@@ -1,0 +1,1085 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>دليل التحليل القياسي متعدد البرامج — EViews وStata وSPSS وR وPython وGretl</title>
+<meta name="description" content="دليل تطبيقي واحد لتحليل قياسي كامل في ستة برامج: مسار من ثماني خطوات بالأوامر ومسارات القوائم، وقراءة المخرجات، والتشخيص والتصحيح، والصياغة الأكاديمية، مع طباعة إلى PDF للدليل كاملًا أو لخطوة واحدة.">
+<link rel="canonical" href="https://ahmed814.github.io/econometrics-and-data-analysis/docs/05-applied-guide/">
+<style>
+  :root {
+    --bg: #fbfaf7;
+    --surface: #ffffff;
+    --ink: #17222b;
+    --muted: #5d6b76;
+    --line: #e2ded6;
+    --accent: #14507a;
+    --accent-soft: #e8eff5;
+    --gold: #a2762a;
+    --ok: #1f6b47;
+    --ok-soft: #e7f1ea;
+    --warn: #8a4b12;
+    --warn-soft: #f8eee2;
+    --code-bg: #f2f4f6;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #11171c;
+      --surface: #18212a;
+      --ink: #eef2f5;
+      --muted: #a2b0bb;
+      --line: #2a3641;
+      --accent: #7db6dd;
+      --accent-soft: #1d2c38;
+      --gold: #d4a95c;
+      --ok: #7fd0a5;
+      --ok-soft: #16281f;
+      --warn: #e0ab6d;
+      --warn-soft: #2a2118;
+      --code-bg: #101820;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Segoe UI", "Noto Naskh Arabic", "Geeza Pro", Tahoma, system-ui, sans-serif;
+    line-height: 1.85;
+    font-size: 17px;
+  }
+  .wrap { max-width: 1000px; margin: 0 auto; padding: 0 22px; }
+  header.top {
+    border-bottom: 1px solid var(--line);
+    background: linear-gradient(180deg, var(--accent-soft), transparent);
+    padding: 52px 0 38px;
+  }
+  .kicker { margin: 0 0 10px; color: var(--gold); font-size: 0.82rem; letter-spacing: 0.04em; font-weight: 600; }
+  h1 { margin: 0 0 14px; font-size: 2.05rem; line-height: 1.35; letter-spacing: -0.01em; }
+  .lede { margin: 0 0 22px; color: var(--muted); font-size: 1.04rem; max-width: 48em; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 0; }
+  .btn {
+    display: inline-block; padding: 10px 20px; border-radius: 8px; border: 1px solid var(--line);
+    background: var(--surface); color: var(--ink); text-decoration: none; font: inherit; font-size: 0.95rem;
+    font-weight: 600; cursor: pointer; transition: transform 0.12s ease, border-color 0.12s ease;
+  }
+  .btn:hover { transform: translateY(-1px); border-color: var(--accent); }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .btn.small { padding: 6px 13px; font-size: 0.85rem; font-weight: 500; }
+  @media (prefers-color-scheme: dark) { .btn.primary { color: #0d1319; } }
+  main { padding: 40px 0 20px; }
+  section { margin-bottom: 46px; }
+  h2 { font-size: 1.32rem; margin: 0 0 6px; padding-bottom: 10px; border-bottom: 2px solid var(--line); }
+  h3 { font-size: 1.05rem; margin: 22px 0 8px; }
+  h4 { font-size: 0.98rem; margin: 16px 0 6px; color: var(--muted); }
+  .section-note { color: var(--muted); font-size: 0.95rem; margin: 12px 0 22px; }
+  p { margin: 0 0 12px; }
+  ul, ol { margin: 0 0 14px; padding-inline-start: 24px; }
+  li { margin-bottom: 7px; }
+  a { color: var(--accent); }
+  code, .mono, .path {
+    font-family: "SF Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+    font-size: 0.86em; direction: ltr; unicode-bidi: isolate;
+    background: var(--accent-soft); padding: 1px 5px; border-radius: 4px;
+  }
+  .path { background: transparent; padding: 0; color: var(--ink); margin-inline: 3px; }
+  pre.code {
+    direction: ltr; text-align: left; unicode-bidi: isolate;
+    background: var(--code-bg); border: 1px solid var(--line); border-radius: 8px;
+    padding: 12px 14px; overflow-x: auto; margin: 8px 0 12px;
+    font-family: "SF Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+    font-size: 0.84rem; line-height: 1.65;
+  }
+  pre.code code { background: transparent; padding: 0; font-size: 1em; }
+  .notice {
+    border: 1px solid var(--gold); border-radius: 12px; padding: 18px 20px;
+    background: var(--surface); margin-bottom: 34px;
+  }
+  .notice h2 { border: 0; font-size: 1.08rem; margin: 0 0 8px; padding: 0; }
+  .notice p:last-child { margin-bottom: 0; }
+  .callout { border-radius: 10px; padding: 14px 16px; margin: 14px 0; font-size: 0.95rem; border: 1px solid var(--line); }
+  .callout.read { background: var(--accent-soft); }
+  .callout.fail { background: var(--warn-soft); border-color: var(--warn); }
+  .callout.ok { background: var(--ok-soft); border-color: var(--ok); }
+  .callout h4 { margin: 0 0 6px; color: inherit; font-size: 0.92rem; }
+  .callout ul { margin: 0; }
+  .callout p:last-child { margin-bottom: 0; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.93rem; margin: 10px 0 16px; }
+  th, td { text-align: right; padding: 10px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--muted); font-weight: 600; font-size: 0.85rem; }
+  .toolbar {
+    position: sticky; top: 0; z-index: 20; background: var(--bg);
+    border-bottom: 1px solid var(--line); padding: 10px 0; margin-bottom: 26px;
+  }
+  .toolbar .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+  .toolbar .label { color: var(--muted); font-size: 0.86rem; margin-inline-end: 4px; }
+  .prog-list { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+  .prog {
+    border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+    border-radius: 999px; padding: 5px 14px; font: inherit; font-size: 0.88rem; cursor: pointer;
+    font-family: "SF Mono", ui-monospace, Consolas, monospace;
+  }
+  .prog[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+  @media (prefers-color-scheme: dark) { .prog[aria-pressed="true"] { color: #0d1319; } }
+  .steps-index { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; margin: 0; padding: 0; list-style: none; }
+  .steps-index a {
+    display: block; border: 1px solid var(--line); border-radius: 10px; background: var(--surface);
+    padding: 11px 14px; text-decoration: none; color: var(--ink); font-size: 0.93rem;
+  }
+  .steps-index a:hover { border-color: var(--accent); }
+  .steps-index b { color: var(--gold); font-family: "SF Mono", ui-monospace, Consolas, monospace; font-size: 0.82rem; display: block; }
+  .step {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+    padding: 24px 24px 18px; margin-bottom: 30px;
+  }
+  .step-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 12px; margin-bottom: 4px; }
+  .step-num {
+    font-family: "SF Mono", ui-monospace, Consolas, monospace; font-size: 0.8rem; font-weight: 700;
+    color: var(--gold); letter-spacing: 0.05em;
+  }
+  .step h2 { border: 0; padding: 0; margin: 0; font-size: 1.24rem; }
+  .step .goal { color: var(--muted); font-size: 0.95rem; margin: 6px 0 14px; }
+  .step .print-step { margin-inline-start: auto; }
+  .panel { display: none; border-top: 1px dashed var(--line); padding-top: 12px; }
+  body[data-prog="ev"] .panel[data-prog="ev"],
+  body[data-prog="st"] .panel[data-prog="st"],
+  body[data-prog="sp"] .panel[data-prog="sp"],
+  body[data-prog="r"]  .panel[data-prog="r"],
+  body[data-prog="py"] .panel[data-prog="py"],
+  body[data-prog="gr"] .panel[data-prog="gr"] { display: block; }
+  .prog-name { display: none; }
+  .panel p { margin: 0 0 8px; font-size: 0.96rem; }
+  .panel .pathline { font-size: 0.93rem; margin: 0 0 8px; }
+  .panel .pathline .lbl { color: var(--muted); }
+  .tag {
+    display: inline-block; font-size: 0.76rem; padding: 2px 9px; border-radius: 999px;
+    border: 1px solid var(--line); color: var(--muted); font-weight: 600; vertical-align: middle;
+  }
+  .tag.run { border-color: var(--ok); color: var(--ok); }
+  .tag.teach { border-color: var(--gold); color: var(--gold); }
+  .legend { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; font-size: 0.88rem; color: var(--muted); margin: 10px 0 0; }
+  footer.bottom { border-top: 1px solid var(--line); padding: 26px 0 44px; color: var(--muted); font-size: 0.88rem; }
+  footer.bottom p { margin: 6px 0; }
+  .tpl { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+  .tpl th, .tpl td { border: 1px solid var(--line); padding: 8px 9px; text-align: center; }
+  .tpl th { background: var(--accent-soft); color: var(--ink); }
+  .tpl td.lbl { text-align: right; }
+  .skip { position: absolute; inset-inline-start: -9999px; }
+  .skip:focus { inset-inline-start: 8px; top: 8px; background: var(--surface); padding: 8px 12px; border-radius: 6px; }
+
+  /* ---------- print ---------- */
+  @media print {
+    @page { size: A4; margin: 15mm 13mm 16mm; }
+    html, body { background: #fff !important; color: #000 !important; font-size: 10.5pt; line-height: 1.55; }
+    body { font-family: "Segoe UI", Tahoma, "Noto Naskh Arabic", sans-serif; }
+    .wrap { max-width: none; padding: 0; }
+    .no-print, .toolbar, .actions, .print-step, .skip, nav, .legend { display: none !important; }
+    header.top { padding: 0 0 12pt; background: none !important; border-bottom: 1pt solid #000; }
+    h1 { font-size: 20pt; margin-bottom: 6pt; }
+    .lede, .kicker, .section-note { color: #333 !important; }
+    .kicker { font-size: 9pt; }
+    main { padding: 0; }
+    section { margin-bottom: 12pt; }
+    h2 { font-size: 13pt; border-bottom: 1pt solid #000; padding-bottom: 3pt; }
+    h3 { font-size: 11pt; margin: 8pt 0 3pt; }
+    a { color: #000 !important; text-decoration: none; }
+    .notice, .step, .callout { border: 1pt solid #666 !important; background: none !important; border-radius: 0; padding: 8pt 10pt; }
+    .step { break-before: auto; break-inside: auto; }
+    #step-1 { break-before: auto; }
+    .step-head { break-after: avoid; }
+    .steps-index { break-inside: avoid; gap: 4pt; }
+    .steps-index a { padding: 4pt 7pt; font-size: 8.8pt; }
+    .panel { display: block !important; border-top: 1pt solid #bbb; padding-top: 5pt; margin-top: 5pt; break-inside: auto; }
+    .step .goal { break-after: avoid; }
+    .panel .pathline { break-after: avoid; }
+    .prog-name { display: block; font-weight: 700; font-size: 10.5pt; margin: 6pt 0 2pt; color: #000; }
+    .tag { border: 1pt solid #666 !important; color: #000 !important; }
+    pre.code {
+      background: none !important; border: 1pt solid #999 !important; color: #000 !important;
+      white-space: pre-wrap; word-break: break-word; font-size: 8.6pt; padding: 5pt 7pt; break-inside: avoid;
+    }
+    code, .mono, .path { background: none !important; padding: 0; }
+    table { font-size: 9pt; break-inside: avoid; }
+    thead { display: table-header-group; }
+    tr { break-inside: avoid; }
+    th, td { border-bottom: 1pt solid #999 !important; padding: 4pt 5pt; }
+    .tpl th, .tpl td { border: 1pt solid #666 !important; }
+    .tpl th { background: none !important; }
+    body[data-print="one"] .step:not(.printing),
+    body[data-print="one"] .steps-index,
+    body[data-print="one"] #programs,
+    body[data-print="one"] #path { display: none !important; }
+    body[data-print="one"] .step.printing { break-before: auto; border: 0 !important; padding: 0; }
+    h2, h3, h4, .callout { break-after: avoid; }
+    tr, li { break-inside: avoid; }
+  }
+</style>
+</head>
+<body data-prog="ev">
+
+<a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+
+<header class="top">
+  <div class="wrap">
+    <p class="kicker">القسم 05 · دليل تطبيقي · Econometrics across six programs</p>
+    <h1>دليل التحليل القياسي متعدد البرامج</h1>
+    <p class="lede">
+      مسار واحد من ثماني خطوات، من ملف البيانات إلى فقرة النتائج: الأوامر ومسارات القوائم في
+      EViews وStata وSPSS وR وPython وGretl، وكيف تُقرأ مخرجات كل خطوة، والتشخيص والتصحيح،
+      والصياغة الأكاديمية. تختار برنامجك مرة واحدة، فيتبدّل الدليل كله معك.
+    </p>
+    <p class="actions no-print">
+      <button class="btn primary" id="print-all" type="button">طباعة الدليل كاملًا (PDF)</button>
+      <a class="btn" href="../../index.html">الصفحة الرئيسية للمستودع</a>
+      <a class="btn" href="https://github.com/ahmed814/econometrics-and-data-analysis">المستودع على GitHub</a>
+    </p>
+    <div class="legend no-print">
+      <span><span class="tag run">Python</span> الحسابات في هذه المادة نُفِّذت به</span>
+      <span><span class="tag teach">البرامج الخمسة الأخرى</span> أوامر ومسارات صحيحة، بلا مخرجات تشغيل فعلية</span>
+    </div>
+  </div>
+</header>
+
+<div class="toolbar no-print">
+  <div class="wrap">
+    <span class="label">البرنامج:</span>
+    <ul class="prog-list" role="group" aria-label="اختيار البرنامج">
+      <li><button class="prog" type="button" data-set-prog="ev" aria-pressed="true">EViews</button></li>
+      <li><button class="prog" type="button" data-set-prog="st" aria-pressed="false">Stata</button></li>
+      <li><button class="prog" type="button" data-set-prog="sp" aria-pressed="false">SPSS</button></li>
+      <li><button class="prog" type="button" data-set-prog="r" aria-pressed="false">R</button></li>
+      <li><button class="prog" type="button" data-set-prog="py" aria-pressed="false">Python</button></li>
+      <li><button class="prog" type="button" data-set-prog="gr" aria-pressed="false">Gretl</button></li>
+    </ul>
+  </div>
+</div>
+
+<main id="main" class="wrap">
+
+  <section class="notice" id="honesty">
+    <h2>قبل أن تبدأ: ما هو منفَّذ فعلًا وما هو تعليمي</h2>
+    <p>
+      الحسابات الرقمية في هذه المادة نُفِّذت في <b>Python</b> وحده. أقسام EViews وStata وSPSS وR وGretl
+      تعليمية: أوامر ومسارات قوائم صحيحة ومكتوبة لبرنامجها، لكنها <b>ليست مخرجات تشغيل فعلي</b>، ولم تُشغَّل
+      على البيانات هنا.
+    </p>
+    <p>
+      ولذلك لا تعرض هذه الصفحة أي جدول نتائج بأرقام. ما تعرضه هو <b>مكان</b> كل رقم في مخرجات كل برنامج
+      وكيف يُقرأ، لتشغّل الأوامر على بياناتك وتقرأ نتيجتك أنت. كل رقم تنشره في بحثك يجب أن يكون قد خرج من
+      تشغيل حقيقي عندك، لا من مثال منسوخ.
+    </p>
+    <p class="section-note" style="margin:0">
+      الطبع: زر واحد يطبع الدليل كاملًا، وزر في رأس كل خطوة يطبع تلك الخطوة وحدها. كلاهما عبر متصفحك
+      (Ctrl+P / Cmd+P) مع «حفظ بصيغة PDF».
+    </p>
+  </section>
+
+  <section id="programs">
+    <h2>البرامج الستة: أين يتفوق كل واحد</h2>
+    <p class="section-note">اختيار البرنامج قرار عملي، لا تفضيل شخصي: توفره في جامعتك، وطبيعة بياناتك، ومن سيراجع العمل بعدك.</p>
+    <table>
+      <thead>
+        <tr><th>البرنامج</th><th>أقوى ما فيه</th><th>الواجهة</th><th>الترخيص</th><th>شائع في</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><b>EViews</b></td>
+          <td>السلاسل الزمنية والتنبؤ: جذر الوحدة، التكامل المشترك، VAR، نماذج ARDL</td>
+          <td>قوائم واسعة + لغة أوامر</td>
+          <td>تجاري مدفوع</td>
+          <td>البنوك المركزية وبحوث الاقتصاد الكلي</td>
+        </tr>
+        <tr>
+          <td><b>Stata</b></td>
+          <td>البيانات المقطعية والبانل، وسجل أوامر قابل لإعادة الإنتاج بالكامل</td>
+          <td>سطر أوامر أولًا، مع نوافذ مساعدة</td>
+          <td>تجاري (نسخة طلابية أرخص)</td>
+          <td>أقسام الاقتصاد والعلوم الاجتماعية</td>
+        </tr>
+        <tr>
+          <td><b>SPSS</b></td>
+          <td>قوائم جاهزة لغير المبرمجين، وتقارير وصفية سريعة</td>
+          <td>قوائم حوارية شبه كاملة</td>
+          <td>تجاري</td>
+          <td>كليات الإدارة والعلوم الاجتماعية</td>
+        </tr>
+        <tr>
+          <td><b>R</b></td>
+          <td>حزم إحصائية مفتوحة لا تُحدّ، ورسوم بيانية للنشر</td>
+          <td>سطر أوامر (RStudio يخففه)</td>
+          <td>مجاني مفتوح المصدر</td>
+          <td>الأكاديميا والرسائل العلمية</td>
+        </tr>
+        <tr>
+          <td><b>Python</b></td>
+          <td>ربط التحليل بمعالجة البيانات والتعلم الآلي في سكربت واحد</td>
+          <td>دفاتر Jupyter أو سكربتات</td>
+          <td>مجاني مفتوح المصدر</td>
+          <td>البيانات التطبيقية والقطاع الخاص</td>
+        </tr>
+        <tr>
+          <td><b>Gretl</b></td>
+          <td>اقتصاد قياسي خالص، خفيف، ونتائجه قريبة من EViews</td>
+          <td>قوائم + سطر أوامر</td>
+          <td>مجاني مفتوح المصدر</td>
+          <td>تدريس الاقتصاد القياسي</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="path">
+    <h2>المسار الموحد: ثماني خطوات</h2>
+    <p class="section-note">
+      الخطوات نفسها في كل برنامج، والترتيب مقصود: لا تُقدَّر معادلة قبل فحص سكون متغيراتها، ولا تُنشر نتيجة
+      قبل تشخيص بواقيها. اختر برنامجك من الشريط أعلاه، ثم اقرأ الخطوة.
+    </p>
+    <ul class="steps-index">
+      <li><a href="#step-1"><b>الخطوة 01</b> استيراد البيانات وضبط بنية السلسلة</a></li>
+      <li><a href="#step-2"><b>الخطوة 02</b> الإحصاء الوصفي والرسوم الأولية</a></li>
+      <li><a href="#step-3"><b>الخطوة 03</b> فحص السكون وجذر الوحدة</a></li>
+      <li><a href="#step-4"><b>الخطوة 04</b> تقدير النموذج</a></li>
+      <li><a href="#step-5"><b>الخطوة 05</b> قراءة جدول التقدير</a></li>
+      <li><a href="#step-6"><b>الخطوة 06</b> التشخيص: اختبار افتراضات النموذج</a></li>
+      <li><a href="#step-7"><b>الخطوة 07</b> التصحيح وإعادة التقدير</a></li>
+      <li><a href="#step-8"><b>الخطوة 08</b> الصياغة الأكاديمية للنتيجة</a></li>
+    </ul>
+  </section>
+
+  <section class="step" id="step-1" data-step="1">
+    <div class="step-head">
+      <span class="step-num">الخطوة 01</span>
+      <h2>استيراد البيانات وضبط بنية السلسلة</h2>
+      <button class="btn small print-step no-print" type="button" data-print-step="step-1">طباعة هذه الخطوة</button>
+    </div>
+    <p class="goal">الهدف: ملف واحد يعرف فيه البرنامج أي عمود هو الزمن، وبأي تردد (سنوي، ربعي، شهري)، وأسماء متغيرات قصيرة بلا مسافات.</p>
+
+    <div class="panel" data-prog="ev">
+      <p class="prog-name">EViews</p>
+      <p class="pathline"><span class="lbl">المسار:</span> <span class="path">File › Open › Foreign Data as Workfile…</span> واختر ملف CSV.</p>
+      <p>للبيانات المرتبة يدويًا: أنشئ صفحة عمل أولًا ثم الصق الأعمدة:</p>
+      <pre class="code"><code>wfcreate a 1990 2025
+' ثم: Proc › Structure/Resize Current Page لضبط التردد والبداية</code></pre>
+      <p><span class="tag teach">تعليمي</span> إن استوردت ملفًا بلا عمود تاريخ، عرّف التاريخ من <span class="path">Proc › Structure/Resize Current Page</span> واختر <span class="path">Dated Specification</span> ثم <span class="path">Annual</span>.</p>
+    </div>
+
+    <div class="panel" data-prog="st">
+      <p class="prog-name">Stata</p>
+      <p class="pathline"><span class="lbl">المسار:</span> <span class="path">File › Import › Text data…</span> (أو سطر الأوامر مباشرة).</p>
+      <pre class="code"><code>import delimited "data.csv", clear
+tsset year                 // سلسلة زمنية سنوية
+* xtset id year           // لو كانت بيانات بانل</code></pre>
+      <p><span class="tag teach">تعليمي</span> بعد <code>tsset</code> تعرف Stata التردد وترفض الخطوات الزمنية إن كانت السنة مكررة.</p>
+    </div>
+
+    <div class="panel" data-prog="sp">
+      <p class="prog-name">SPSS</p>
+      <p class="pathline"><span class="lbl">المسار:</span> <span class="path">File › Open › Data…</span> ثم اختر نوع الملف <span class="path">Text (*.txt, *.csv)</span>، أو <span class="path">File › Read Text Data…</span> لمعالج الاستيراد.</p>
+      <p><span class="tag teach">تعليمي</span> SPSS لا يفرض بنية زمنية: متغير السنة يبقى متغيرًا رقميًا (<span class="path">Scale</span>). البنية الزمنية تُعرَّف فقط داخل وحدة <span class="path">Forecasting</span>.</p>
+      <pre class="code"><code>* في نافذة Syntax، ما يعادل الاستيراد:
+GET DATA /TYPE=TXT /FILE='data.csv'
+  /DELIMITERS="," /ARRANGEMENT=DELIMITED /FIRSTCASE=2.</code></pre>
+    </div>
+
+    <div class="panel" data-prog="r">
+      <p class="prog-name">R</p>
+      <pre class="code"><code>df &lt;- read.csv("data.csv")
+str(df)                                    # أنواع الأعمدة وعدد الصفوف
+y  &lt;- ts(df$y, start = 1990, frequency = 1) # سنوي؛ 4 ربعي، 12 شهري
+head(df)</code></pre>
+      <p><span class="tag teach">تعليمي</span> كائن <code>ts</code> هو ما يجعل دوال جذر الوحدة والتكامل المشترك تعرف التردد.</p>
+    </div>
+
+    <div class="panel" data-prog="py">
+      <p class="prog-name">Python <span class="tag run">الحسابات في هذه المادة نُفِّذت هنا</span></p>
+      <pre class="code"><code>import pandas as pd
+df = pd.read_csv("data.csv")
+df["year"] = df["year"].astype(int)
+df = df.set_index("year").sort_index()
+df.info(); df.head()</code></pre>
+      <p>للتردد الصريح: <code>y = df["y"].asfreq("YS")</code> للسنوي، أو <code>"QS"</code> للربعي، <code>"MS"</code> للشهري.</p>
+    </div>
+
+    <div class="panel" data-prog="gr">
+      <p class="prog-name">Gretl</p>
+      <p class="pathline"><span class="lbl">المسار:</span> <span class="path">File › Open Data › Import › CSV…</span></p>
+      <pre class="code"><code>open data.csv
+setobs 1 1990        # تردد سنوي يبدأ 1990
+# setobs 4 1990:1    # ربعي يبدأ الربع الأول 1990</code></pre>
+      <p><span class="tag teach">تعليمي</span> بلا <code>setobs</code> يعامل Gretl البيانات كمقطعية، وتختفي اختبارات السلاسل الزمنية من القوائم.</p>
+    </div>
+
+    <div class="callout read">
+      <h4>كيف تعرف أن الاستيراد نجح</h4>
+      <ul>
+        <li>عدد الصفوف يساوي عدد السنوات المتوقعة، بلا صفوف فارغة في نهاية الملف.</li>
+        <li>عمود الزمن متصل بلا فجوات ولا سنوات مكررة.</li>
+        <li>أسماء المتغيرات قصيرة وبلا مسافات: <code>gdp</code> لا <code>GDP (constant 2015 US$)</code>.</li>
+        <li>القيم المفقودة معروفة صراحة، لا مخفية كأصفار.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="step" id="step-2" data-step="2">
+    <div class="step-head">
+      <span class="step-num">الخطوة 02</span>
+      <h2>الإحصاء الوصفي والرسوم الأولية</h2>
+      <button class="btn small print-step no-print" type="button" data-print-step="step-2">طباعة هذه الخطوة</button>
+    </div>
+    <p class="goal">الهدف: تعرف شكل بياناتك قبل أي تقدير: المدى، والتشتت، والقيم الشاذة، والارتباطات العالية التي تنذر بتعدد خطي.</p>
+
+    <div class="panel" data-prog="ev">
+      <p class="prog-name">EViews</p>
+      <p class="pathline"><span class="lbl">المسار:</span> من نافذة السلسلة <span class="path">View › Descriptive Statistics &amp; Tests › Stats Table</span>، أو <span class="path">Histogram and Stats</span> للرسم والتوزيع.</p>
+      <p>للمقارنة بين عدة متغيرات: حدّد الأعمدة ← <span class="path">Open › as Group</span> ← <span class="path">View › Descriptive Stats › Common Sample</span>.</p>
+      <pre class="code"><code>group g y x1 x2      ' إنشاء مجموعة من المتغيرات
+freeze(tab1) g.stats ' حفظ جدول الوصف ككائن جدول</code></pre>
+    </div>
+
+    <div class="panel" data-prog="st">
+      <p class="prog-name">Stata</p>
+      <pre class="code"><code>summarize y x1 x2, detail
+tabstat y x1 x2, stat(mean sd min max) columns(statistics)
+corr y x1 x2
+histogram y, normal
+tsline y x1        // رسم زمني جنبًا إلى جنب</code></pre>
+    </div>
+
+    <div class="panel" data-prog="sp">
+      <p class="prog-name">SPSS</p>
+      <p class="pathline"><span class="lbl">المسار:</span> <span class="path">Analyze › Descriptive Statistics › Descriptives</span> للمتوسط والانحراف، و<span class="path">Explore…</span> للتوزيع والقيم الشاذة، و<span class="path">Frequencies</span> للتكرارات.</p>
+      <pre class="code"><code>DESCRIPTIVES VARIABLES=y x1 x2 /STATISTICS=MEAN STDDEV MIN MAX.
+EXAMINE VARIABLES=y x1 x2 /PLOT BOXPLOT HISTOGRAM NPPLOT.</code></pre>
+      <p><span class="tag teach">تعليمي</span> <span class="path">Explore</span> هو المكان الذي يعطيك اختبار <span class="path">Shapiro-Wilk</span> للتوزيع الطبيعي.</p>
+    </div>
+
+    <div class="panel" data-prog="r">
+      <pre class="code"><code>summary(df)
+psych::describe(df)              # التواء وتفرطح لكل متغير
+cor(df[, c("y","x1","x2")])
+pairs(df[, c("y","x1","x2")])
+ggplot2::ggplot(df, aes(x = y)) + ggplot2::geom_histogram(bins = 20)</code></pre>
+    </div>
+
+    <div class="panel" data-prog="py">
+      <p class="prog-name">Python <span class="tag run">الحسابات في هذه المادة نُفِّذت هنا</span></p>
+      <pre class="code"><code>df[["y","x1","x2"]].describe().T
+df[["y","x1","x2"]].corr()
+df[["y","x1","x2"]].plot(subplots=True, figsize=(8, 6))
+from statsmodels.graphics.tsaplots import plot_acf
+plot_acf(df["y"].dropna(), lags=10)</code></pre>
+    </div>
+
+    <div class="panel" data-prog="gr">
+      <p class="prog-name">Gretl</p>
+      <p class="pathline"><span class="lbl">المسار:</span> <span class="path">View › Summary statistics</span> من نافذة المتغير، و<span class="path">View › Multiple graphs › Time series</span> للرسوم الزمنية.</p>
+      <pre class="code"><code>summary y x1 x2
+corr y x1 x2</code></pre>
+    </div>
+
+    <div class="callout read">
+      <h4>ما تبحث عنه في هذه الأرقام</h4>
+      <ul>
+        <li>مدى واسع جدًا أو وحدة قياس مختلفة بين متغيرين: فكّر في اللوغاريتم قبل التقدير.</li>
+        <li>التواء شديد أو قيمة شاذة واحدة تسحب المتوسط: افحص الصف نفسه قبل أن تحذفه.</li>
+        <li>ارتباط أعلى من 0.8 بين متغيرين مستقلين: تعدد خطي محتمل، وسيظهر في الخطوة 06.</li>
+        <li>متوسط قريب من الصفر مع انحراف كبير: علامة على متغير بمستوى أو نسبة، لا على خطأ.</li>
+      </ul>
+    </div>
+    <div class="callout fail">
+      <h4>إذا ظهرت مشكلة هنا</h4>
+      <ul>
+        <li>قيم مفقودة كثيرة في متغير واحد: أعد بناءه من المصدر، أو اذكر في البحث عدد المشاهدات المستخدمة فعلًا.</li>
+        <li>عمود تاريخ مقروء كنص: أصلح نوعه في الخطوة 01، ولا تكمل بترتيب صفوف عشوائي.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="step" id="step-3" data-step="3">
+    <div class="step-head">
+      <span class="step-num">الخطوة 03</span>
+      <h2>فحص السكون وجذر الوحدة</h2>
+      <button class="btn small print-step no-print" type="button" data-print-step="step-3">طباعة هذه الخطوة</button>
+    </div>
+    <p class="goal">الهدف: تعرف رتبة التكامل لكل متغير قبل التقدير. تقدير مستويات غير ساكنة يعطي انحدارًا زائفًا: معاملات «دالة» و R² مرتفع بلا معنى.</p>
+
+    <div class="panel" data-prog="ev">
+      <p class="prog-name">EViews</p>
+      <p class="pathline"><span class="lbl">المسار:</span> من نافذة السلسلة <span class="path">View › Unit Root Test…</span> ثم اختر <span class="path">Augmented Dickey-Fuller</span>، و<span class="path">Test for unit root in: Level</span>، و<span class="path">Include in test equation: Trend and intercept</span>، و<span class="path">Lag length: Automatic selection (Schwarz)</span>.</p>
+      <pre class="code"><code>y.uroot(adf, trend, lagmethod=sic)
+genr dy = d(y)
+dy.uroot(adf, const, lagmethod=sic)</code></pre>
+      <p><span class="tag teach">تعليمي</span> كرّر الفحص على الفرق الأول. اختبار <span class="path">Phillips-Perron</span> و<span class="path">KPSS</span> من القائمة نفسها.</p>
+    </div>
+
+    <div class="panel" data-prog="st">
+      <p class="prog-name">Stata</p>
+      <pre class="code"><code>dfuller y, lags(1) trend      // ADF مع اتجاه
+dfgls y, maxlag(4)            // ADF-GLS لاختيار التباطؤ
+pperron y                     // Phillips-Perron
+kpss y                        // KPSS: الفرض الصفري سكون
+varsoc y                      // اختيار رتبة التباطؤ قبل أي اختبار</code></pre>
+    </div>
+
+    <div class="panel" data-prog="sp">
+      <p class="prog-name">SPSS</p>
+      <p><span class="tag teach">تعليمي</span> <b>لا يوجد في SPSS اختبار ADF أو PP أو KPSS جاهز.</b> لا تعرض نتيجة جذر وحدة من SPSS إن لم تكن قد حسبتها فعلًا.</p>
+      <p>البديلان المتاحان:</p>
+      <ul>
+        <li><span class="path">Analyze › Forecasting › Create Traditional Models…</span> مع <span class="path">Expert Modeler</span>: يقرر الفروق تلقائيًا ويذكرها في جدول النموذج، وهذا قرار ضمني لا اختبار صريح.</li>
+        <li>أداء الفحص في R أو Python أو Gretl (المسارات في هذا القسم)، ثم متابعة التقدير في SPSS.</li>
+      </ul>
+    </div>
+
+    <div class="panel" data-prog="r">
+      <pre class="code"><code>library(tseries)
+adf.test(y)                 # H0: جذر وحدة
+pp.test(y)
+kpss.test(y)                # H0: سكون (عكس الاتجاه)
+
+library(urca)
+summary(ur.df(y, type = "trend", lags = 1))
+summary(ur.kpss(y, type = "tau"))</code></pre>
+    </div>
+
+    <div class="panel" data-prog="py">
+      <p class="prog-name">Python <span class="tag run">الحسابات في هذه المادة نُفِّذت هنا</span></p>
+      <pre class="code"><code>from statsmodels.tsa.stattools import adfuller, kpss
+
+adf = adfuller(df["y"].dropna(), regression="ct", autolag="AIC")
+print(adf[0], adf[1])                    # الإحصائية، القيمة الاحتمالية
+
+k = kpss(df["y"].dropna(), regression="c", nlags="auto")
+print(k[0], k[1])                        # H0: سكون</code></pre>
+      <p>للفرق الأول: <code>df["y"].diff().dropna()</code> ثم أعد الاختبارين.</p>
+    </div>
+
+    <div class="panel" data-prog="gr">
+      <p class="prog-name">Gretl</p>
+      <p class="pathline"><span class="lbl">المسار:</span> <span class="path">Variable › Unit root tests › Augmented Dickey-Fuller test</span>، ومنها أيضًا <span class="path">KPSS test</span>.</p>
+      <pre class="code"><code>adf 1 y --ct --test-down      # ADF بثابت واتجاه، اختيار آلي للتباطؤ
+kpss y --trend                # KPSS
+diff y                        # ثم أعد adf على dy</code></pre>
+      <p><span class="tag teach">تعليمي</span> Phillips-Perron ليس أصليًا في Gretl: ثبّت حزمة <code>PPtest</code> من <span class="path">Tools › Function packages › On server</span> ثم <code>pkg install PPtest</code>.</p>
+    </div>
+
+    <div class="callout read">
+      <h4>كيف تقرأ النتيجة</h4>
+      <p><b>ADF و PP:</b> الفرض الصفري «يوجد جذر وحدة». قيمة احتمالية أقل من 0.05 تعني رفض الفرض، أي السكون.<br>
+      <b>KPSS:</b> الفرض الصفري «السلسلة ساكنة». القيمة الاحتمالية الأقل من 0.05 تعني رفض السكون. الاتجاه معاكس، وهذا أكثر خطأ شائع في القراءة.</p>
+      <table class="tpl">
+        <thead><tr><th>ADF / PP</th><th>KPSS</th><th>القراءة</th></tr></thead>
+        <tbody>
+          <tr><td>لا ترفض (p &gt; 0.05)</td><td>ترفض (p &lt; 0.05)</td><td>غير ساكنة، رتبة تكامل 1 على الأرجح</td></tr>
+          <tr><td>ترفض (p &lt; 0.05)</td><td>لا ترفض (p &gt; 0.05)</td><td>ساكنة، رتبة تكامل 0</td></tr>
+          <tr><td>ترفض</td><td>ترفض</td><td>حالة حدّية: افحص الرسم، وزد التباطؤ، وجرّب اختبارًا ثالثًا</td></tr>
+          <tr><td>لا ترفض</td><td>لا ترفض</td><td>قوة الاختبار ضعيفة: العينة قصيرة أو السلسلة قريبة من الوحدة</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout fail">
+      <h4>إذا لم تكن المتغيرات ساكنة</h4>
+      <ul>
+        <li>كل المتغيرات من الرتبة نفسها ومتكاملة معًا: انتقل إلى التكامل المشترك و ARDL بدل الانحدار بالمستويات.</li>
+        <li>رتب مختلطة: قدّر بالفرق الأول للمتغيرات غير الساكنة، واذكر ذلك في المنهج.</li>
+        <li>لا تحذف السنوات «لتصلح» الاختبار: هذا تغيير في السؤال لا في البيانات.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="step" id="step-4" data-step="4">
+    <div class="step-head">
+      <span class="step-num">الخطوة 04</span>
+      <h2>تقدير النموذج</h2>
+      <button class="btn small print-step no-print" type="button" data-print-step="step-4">طباعة هذه الخطوة</button>
+    </div>
+    <p class="goal">الهدف: تقدير المعادلة التي اخترتها على أساس نظري، بأقل عدد من المتغيرات يخدم السؤال، مع حفظ النموذج باسمه لإعادة استخدامه في التشخيص.</p>
+
+    <div class="panel" data-prog="ev">
+      <p class="prog-name">EViews</p>
+      <p class="pathline"><span class="lbl">المسار:</span> <span class="path">Quick › Estimate Equation…</span> واكتب في خانة المواصفة:</p>
+      <pre class="code"><code>y c x1 x2
+' أو من سطر الأوامر:
+ls y c x1 x2</code></pre>
+      <p><span class="tag teach">تعليمي</span> <code>c</code> هو الحد الثابت. لحفظ النموذج: <span class="path">Name</span> في نافذة المعادلة، مثل <code>eq1</code>.</p>
+    </div>
+
+    <div class="panel" data-prog="st">
+      <p class="prog-name">Stata</p>
+      <pre class="code"><code>regress y x1 x2
+estimates store m1
+* بعد كل تعديل: estimates store m2، ثم استخدمه في المقارنة والتصدير</code></pre>
+    </div>
+
+    <div class="panel" data-prog="sp">
+      <p class="prog-name">SPSS</p>
+      <p class="pathline"><span class="lbl">المسار:</span> <span class="path">Analyze › Regression › Linear…</span> ثم <span class="path">Dependent: y</span> و<span class="path">Independent(s): x1, x2</span>، واضغط <span class="path">Statistics</span> و<span class="path">Plots</span> لتفعيل التشخيص في الخطوة 06.</p>
+      <pre class="code"><code>REGRESSION
+  /DEPENDENT y
+  /METHOD=ENTER x1 x2
+  /STATISTICS COEFF OUTS R ANOVA COLLIN TOL
+  /RESIDUALS DURBIN.</code></pre>
+    </div>
+
+    <div class="panel" data-prog="r">
+      <pre class="code"><code>m1 &lt;- lm(y ~ x1 + x2, data = df)
+summary(m1)
+confint(m1)          # فترات الثقة
+broom::tidy(m1)      # جدول منظم للمقارنة والتصدير</code></pre>
+    </div>
+
+    <div class="panel" data-prog="py">
+      <p class="prog-name">Python <span class="tag run">الحسابات في هذه المادة نُفِّذت هنا</span></p>
+      <pre class="code"><code>import statsmodels.api as sm
+
+X = sm.add_constant(df[["x1", "x2"]])
+m1 = sm.OLS(df["y"], X).fit()
+print(m1.summary())</code></pre>
+      <p><code>sm.add_constant</code> ضروري: بدونه يُقدَّر النموذج بلا حد ثابت وتتغير كل القراءات.</p>
+    </div>
+
+    <div class="panel" data-prog="gr">
+      <p class="prog-name">Gretl</p>
+      <p class="pathline"><span class="lbl">المسار:</span> <span class="path">Model › Ordinary Least Squares</span> ثم اختر المتغير التابع والمستقلين.</p>
+      <pre class="code"><code>ols y 0 x1 x2      # الصفر يعني الحد الثابت
+# اسم النموذج: أضف اسمًا صريحًا
+ols y 0 x1 x2 --quiet
+modprint</code></pre>
+    </div>
+
+    <div class="callout read">
+      <h4>قبل أن تنظر إلى الأرقام</h4>
+      <ul>
+        <li>هل عدد المشاهدات المستخدمة هو ما تتوقعه؟ كل برنامج يستبعد الصفوف الناقصة بصمت.</li>
+        <li>هل إشارة كل معامل متوقعة نظريًا؟ الإشارة المخالفة تستحق فحصًا لا حذفًا.</li>
+        <li>هل النموذج بلا حد ثابت بالخطأ؟ راجع الأمر قبل أي تفسير.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="step" id="step-5" data-step="5">
+    <div class="step-head">
+      <span class="step-num">الخطوة 05</span>
+      <h2>قراءة جدول التقدير</h2>
+      <button class="btn small print-step no-print" type="button" data-print-step="step-5">طباعة هذه الخطوة</button>
+    </div>
+    <p class="goal">الهدف: أن تعرف من أين تقرأ كل رقم في مخرجات برنامجك، وما الذي لا يصح أن تستنتجه منه.</p>
+
+    <div class="panel" data-prog="ev">
+      <p class="prog-name">EViews</p>
+      <p>جدول <span class="path">Equation</span> يعرض لكل متغير: <code>Coefficient</code> و<code>Std. Error</code> و<code>t-Statistic</code> و<code>Prob.</code>، وأسفل الجدول:</p>
+      <ul>
+        <li><code>R-squared</code> و<code>Adjusted R-squared</code>: نسبة التباين المفسَّر، والمعدّلة لعدد المتغيرات.</li>
+        <li><code>S.E. of regression</code>: الانحراف المعياري للبواقي بوحدة المتغير التابع.</li>
+        <li><code>F-statistic</code> و<code>Prob(F-statistic)</code>: اختبار معنوية النموذج كله.</li>
+        <li><code>Durbin-Watson stat</code>: مؤشر ارتباط البواقي، والقيمة القريبة من 2 تعني غيابه.</li>
+      </ul>
+    </div>
+
+    <div class="panel" data-prog="st">
+      <p class="prog-name">Stata</p>
+      <p>الأعمدة: <code>Coef.</code> و<code>Std. Err.</code> و<code>t</code> و<code>P&gt;|t|</code> و<code>[95% Conf. Interval]</code>، وفي التذييل:</p>
+      <ul>
+        <li><code>Number of obs</code>: المشاهدات المستخدمة فعلًا.</li>
+        <li><code>F(2, 33)</code> و<code>Prob &gt; F</code>: معنوية النموذج ودرجات الحرية.</li>
+        <li><code>R-squared</code> و<code>Adj R-squared</code> و<code>Root MSE</code>.</li>
+      </ul>
+    </div>
+
+    <div class="panel" data-prog="sp">
+      <p class="prog-name">SPSS</p>
+      <p>ثلاثة جداول، كل منها لسؤال مختلف:</p>
+      <ul>
+        <li><span class="path">Model Summary</span>: <code>R</code> و<code>R Square</code> و<code>Adjusted R Square</code> و<code>Std. Error of the Estimate</code> و<code>Durbin-Watson</code>.</li>
+        <li><span class="path">ANOVA</span>: <code>F</code> و<code>Sig.</code> لمعنوية النموذج كله.</li>
+        <li><span class="path">Coefficients</span>: <code>B</code> (غير معياري) و<code>Std. Error</code> و<code>Beta</code> (معياري للمقارنة بين المتغيرات) و<code>t</code> و<code>Sig.</code> وحدود الثقة.</li>
+      </ul>
+    </div>
+
+    <div class="panel" data-prog="r">
+      <p class="prog-name">R</p>
+      <p>من <code>summary(m1)</code>: جدول <code>Coefficients</code> بأعمدة <code>Estimate</code> و<code>Std. Error</code> و<code>t value</code> و<code>Pr(&gt;|t|)</code>، والنجوم بجانب القيم. وأسفل الجدول: <code>Residual standard error</code> ودرجات الحرية، و<code>Multiple R-squared</code> و<code>Adjusted R-squared</code> و<code>F-statistic</code> مع قيمته الاحتمالية.</p>
+    </div>
+
+    <div class="panel" data-prog="py">
+      <p class="prog-name">Python <span class="tag run">الحسابات في هذه المادة نُفِّذت هنا</span></p>
+      <p>الجدول الأوسط في <code>summary()</code>: <code>coef</code> و<code>std err</code> و<code>t</code> و<code>P&gt;|t|</code> و<code>[0.025 0.975]</code>. وأسفله: <code>R-squared</code> و<code>Adj. R-squared</code> و<code>F-statistic</code> و<code>Prob (F-statistic)</code> و<code>Durbin-Watson</code> و<code>Jarque-Bera</code> و<code>Cond. No.</code></p>
+    </div>
+
+    <div class="panel" data-prog="gr">
+      <p class="prog-name">Gretl</p>
+      <p>جدول المعاملات بأعمدة <code>coefficient</code> و<code>std. error</code> و<code>t-ratio</code> و<code>p-value</code> مع نجوم الدلالة، وأسفله:</p>
+      <ul>
+        <li><code>Mean dependent var</code> و<code>S.D. dependent var</code> و<code>S.E. of regression</code>.</li>
+        <li><code>R-squared</code> و<code>Adjusted R-squared</code> و<code>F(2, 33)</code> و<code>P-value(F)</code>.</li>
+        <li><code>Akaike criterion</code> و<code>Schwarz criterion</code> و<code>Hannan-Quinn</code> للمقارنة بين النماذج.</li>
+        <li><code>rho</code> و<code>Durbin-Watson</code> لارتباط البواقي.</li>
+      </ul>
+    </div>
+
+    <div class="callout read">
+      <h4>قواعد القراءة الأربع</h4>
+      <ul>
+        <li><b>المعامل وحدة قياس:</b> «زيادة <code>x1</code> بوحدة واحدة ترتبط بتغير <code>y</code> بمقدار المعامل، مع ثبات الباقي». بلا هذه الجملة يبقى الرقم بلا معنى.</li>
+        <li><b>الدلالة ليست الحجم:</b> معامل صغير جدًا قد يكون دالًا إحصائيًا في عينة كبيرة. اذكر الاثنين: الحجم والدلالة.</li>
+        <li><b>R² المرتفع ليس دليل صحة:</b> الانحدار الزائف يعطي R² قريبًا من الواحد. الحكم من التشخيص في الخطوة 06.</li>
+        <li><b>لا تقارن R² بين نموذجين بمتغير تابع مختلف</b>، ولا بين نموذج بالمستويات وآخر بالفروق.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="step" id="step-6" data-step="6">
+    <div class="step-head">
+      <span class="step-num">الخطوة 06</span>
+      <h2>التشخيص: اختبار افتراضات النموذج</h2>
+      <button class="btn small print-step no-print" type="button" data-print-step="step-6">طباعة هذه الخطوة</button>
+    </div>
+    <p class="goal">الهدف: تعرف أي افتراض من افتراضات OLS انكسر في بياناتك، لتصلحه في الخطوة 07 بدل أن تنشر نتيجة مبنية على خطأ معياري خاطئ.</p>
+
+    <table>
+      <thead><tr><th>الافتراض</th><th>الاختبار المعتاد</th><th>الفرض الصفري</th><th>إشارة الخلل</th></tr></thead>
+      <tbody>
+        <tr><td>تباين ثابت للبواقي</td><td>Breusch–Pagan، White</td><td>تباين متجانس</td><td>p &lt; 0.05</td></tr>
+        <tr><td>لا ارتباط ذاتي</td><td>Durbin–Watson، Breusch–Godfrey</td><td>لا ارتباط</td><td>DW بعيد عن 2، أو p &lt; 0.05</td></tr>
+        <tr><td>طبيعية البواقي</td><td>Jarque–Bera، Shapiro–Wilk، Doornik–Hansen</td><td>توزيع طبيعي</td><td>p &lt; 0.05</td></tr>
+        <tr><td>لا تعدد خطي</td><td>VIF وTolerance</td><td>لا يوجد</td><td>VIF &gt; 10 (و5–10 تحذير)</td></tr>
+        <tr><td>صحة شكل الدالة</td><td>Ramsey RESET</td><td>الشكل صحيح</td><td>p &lt; 0.05</td></tr>
+        <tr><td>استقرار المعاملات</td><td>CUSUM، Chow</td><td>استقرار</td><td>خروج المنحنى عن الحدود</td></tr>
+      </tbody>
+    </table>
+
+    <div class="panel" data-prog="ev">
+      <p class="prog-name">EViews</p>
+      <p class="pathline"><span class="lbl">المسار:</span> من نافذة المعادلة:</p>
+      <ul>
+        <li><span class="path">View › Residual Diagnostics › Histogram–Normality Test</span> لاختبار Jarque–Bera.</li>
+        <li><span class="path">View › Residual Diagnostics › Serial Correlation LM Test…</span> للارتباط الذاتي.</li>
+        <li><span class="path">View › Residual Diagnostics › Heteroskedasticity Tests…</span> واختر <span class="path">White</span>.</li>
+        <li><span class="path">View › Stability Diagnostics › Ramsey RESET Test…</span> لشكل الدالة.</li>
+        <li><span class="path">View › Coefficient Diagnostics › Variance Inflation Factors</span> للتعدد الخطي.</li>
+      </ul>
+    </div>
+
+    <div class="panel" data-prog="st">
+      <p class="prog-name">Stata</p>
+      <pre class="code"><code>estat hettest            // Breusch–Pagan للتباين
+estat imtest, white      // White
+estat dwatson            // Durbin–Watson
+estat durbinalt          // Durbin بديل
+estat ovtest             // Ramsey RESET
+estat vif                // التعدد الخطي
+predict e, resid
+swilk e                  // Shapiro–Wilk
+sktest e                 // التواء وتفرطح</code></pre>
+    </div>
+
+    <div class="panel" data-prog="sp">
+      <p class="prog-name">SPSS</p>
+      <ul>
+        <li>في <span class="path">Analyze › Regression › Linear › Statistics</span>: فعّل <span class="path">Collinearity diagnostics</span> و<span class="path">Durbin-Watson</span> و<span class="path">Casewise diagnostics</span>.</li>
+        <li>في <span class="path">Plots</span>: <code>*ZRESID</code> مقابل <code>*ZPRED</code> للتباين، و<span class="path">Normal Probability Plot</span> للطبيعية.</li>
+        <li>الطبيعية: <span class="path">Analyze › Descriptive Statistics › Explore</span> على البواقي المحفوظة (<span class="path">Save › Unstandardized residuals</span>)، فيظهر اختبار Shapiro–Wilk.</li>
+        <li>التباين غير المتجانس: لا يوجد اختبار Breusch–Pagan جاهز. احفظ البواقي ثم <span class="path">Transform › Compute Variable</span>: <code>res2 = RES_1**2</code>، وقدّر انحدارًا مساعدًا على <code>res2</code>، ثم أحصائية <code>N × R²</code> تتبع كاي مربع بدرجات حرية عدد المتغيرات.</li>
+      </ul>
+      <pre class="code"><code>REGRESSION /DEPENDENT y /METHOD=ENTER x1 x2
+  /STATISTICS COLLIN TOL DURBIN
+  /SAVE RESID /CASEWISE PLOT ZRESID ZPRED.</code></pre>
+    </div>
+
+    <div class="panel" data-prog="r">
+      <pre class="code"><code>library(lmtest); library(car)
+bptest(m1)                     # Breusch–Pagan
+ncvTest(m1)                    # تباين غير متجانس
+dwtest(m1)                     # Durbin–Watson
+bgtest(m1, order = 1)          # Breusch–Godfrey
+shapiro.test(resid(m1))        # الطبيعية
+vif(m1)                        # التعدد الخطي
+resettest(m1, power = 2)       # شكل الدالة
+plot(m1)                       # أربعة رسوم تشخيصية</code></pre>
+    </div>
+
+    <div class="panel" data-prog="py">
+      <p class="prog-name">Python <span class="tag run">الحسابات في هذه المادة نُفِّذت هنا</span></p>
+      <pre class="code"><code>from statsmodels.stats.diagnostic import (
+    het_breuschpagan, het_white, acorr_breusch_godfrey, linear_reset)
+from statsmodels.stats.stattools import jarque_bera
+from statsmodels.stats.outliers_influence import variance_inflation_factor
+from statsmodels.stats.stattools import durbin_watson
+
+het_breuschpagan(m1.resid, m1.model.exog)
+het_white(m1.resid, m1.model.exog)
+acorr_breusch_godfrey(m1, nlags=1)
+jarque_bera(m1.resid)
+durbin_watson(m1.resid)
+linear_reset(m1, power=2)
+[variance_inflation_factor(m1.model.exog, i) for i in range(m1.model.exog.shape[1])]</code></pre>
+    </div>
+
+    <div class="panel" data-prog="gr">
+      <p class="prog-name">Gretl</p>
+      <p class="pathline"><span class="lbl">المسار:</span> من نافذة النموذج <span class="path">Tests</span>: <span class="path">Heteroskedasticity › White's test</span>، <span class="path">Normality of residual</span>، <span class="path">Durbin–Watson</span>، <span class="path">Breusch–Godfrey</span>، <span class="path">Non-linearity (squares)</span>، <span class="path">Collinearity</span>.</p>
+      <pre class="code"><code>modtest --white
+modtest --normality
+modtest --autocorr 1
+modtest --squares        # شكل الدالة، مقابل RESET
+vif</code></pre>
+    </div>
+
+    <div class="callout read">
+      <h4>كيف تقرأ التشخيص بلا مبالغة</h4>
+      <ul>
+        <li>الاختبارات كلها في العينات الصغيرة ضعيفة القوة: عدم الرفض ليس إثباتًا لسلامة الافتراض.</li>
+        <li>الطبيعية أقل أهمية في العينات الكبيرة (نظرية الحد المركزي)، لكنها مهمة في العينات الصغيرة والاختبارات الدقيقة.</li>
+        <li>الارتباط الذاتي في السلاسل الزمنية هو الأكثر أثرًا: يجعل الأخطاء المعيارية صغيرة كذبًا والدلالة مضخّمة.</li>
+        <li>اذكر نتائج الاختبارات في البحث نفسها، لا في حاشية مخفية.</li>
+      </ul>
+    </div>
+    <div class="callout fail">
+      <h4>أي خلل يوجّهك إلى أي تصحيح</h4>
+      <ul>
+        <li>تباين غير متجانس ← أخطاء معيارية متينة (White/HC).</li>
+        <li>ارتباط ذاتي ← أخطاء HAC (Newey–West) أو نموذج بتباطؤات.</li>
+        <li>تعدد خطي ← احذف متغيرًا مكررًا أو أعد صياغة النموذج، لا «تعالجه» بأخطاء متينة.</li>
+        <li>شكل دالة خاطئ ← أضف حدًا تربيعيًا أو لوغاريتمًا، أو غيّر الصيغة.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="step" id="step-7" data-step="7">
+    <div class="step-head">
+      <span class="step-num">الخطوة 07</span>
+      <h2>التصحيح وإعادة التقدير</h2>
+      <button class="btn small print-step no-print" type="button" data-print-step="step-7">طباعة هذه الخطوة</button>
+    </div>
+    <p class="goal">الهدف: إصلاح ما انكسر في الخطوة 06 بأقل تغيير ممكن، مع الحفاظ على النموذج الأصلي للمقارنة. لا تصحّح ما لم يظهر في التشخيص.</p>
+
+    <div class="panel" data-prog="ev">
+      <p class="prog-name">EViews</p>
+      <p class="pathline"><span class="lbl">المسار:</span> <span class="path">Estimate Equation › Options</span> ثم <span class="path">Covariance method</span>: اختر <span class="path">White</span> أو <span class="path">HAC (Newey-West)</span> واضبط <span class="path">Lag specification</span>.</p>
+      <pre class="code"><code>ls(cov=white) y c x1 x2
+ls(cov=hac) y c x1 x2
+ls y c x1 x2 ar(1)          ' لتصحيح ارتباط ذاتي من الرتبة الأولى</code></pre>
+    </div>
+
+    <div class="panel" data-prog="st">
+      <p class="prog-name">Stata</p>
+      <pre class="code"><code>regress y x1 x2, vce(robust)          // White / HC
+newey y x1 x2, lag(2)                 // HAC (Newey–West)
+regress y x1 x2, vce(hac nwest 2)     // الصيغة نفسها داخل regress
+regress y x1 x2, vce(cluster id)      // أخطاء متينة بالتجميع
+prais y x1 x2, corc                   // تصحيح ارتباط ذاتي AR(1)</code></pre>
+    </div>
+
+    <div class="panel" data-prog="sp">
+      <p class="prog-name">SPSS</p>
+      <p><span class="tag teach">تعليمي</span> الطريق المعتمد للأخطاء المتينة ليس <span class="path">Linear</span> بل <span class="path">General Linear Model</span>:</p>
+      <ul>
+        <li><span class="path">Analyze › General Linear Model › Univariate…</span> ← <span class="path">Options</span> ← فعّل <span class="path">Parameter estimates with robust standard errors</span> واختر <code>HC3</code>.</li>
+        <li>تنبيه: اختبار F الكلي في هذا الجدول لا يُصحَّح للتباين غير المتجانس؛ لا تعتمد عليه في الاستدلال.</li>
+        <li>للتصحيح الموزون: <span class="path">Analyze › Regression › Weight Estimation…</span> (يتطلب خيار Regression في ترخيصك).</li>
+      </ul>
+    </div>
+
+    <div class="panel" data-prog="r">
+      <pre class="code"><code>library(sandwich); library(lmtest)
+coeftest(m1, vcov = vcovHC(m1, type = "HC1"))     # متين للتباين
+coeftest(m1, vcov = NeweyWest(m1, lag = 2))       # HAC
+m2 &lt;- lm(y ~ x1 + x2, data = df, weights = 1 / fitted(m1)^2)   # WLS
+library(dynlm); dynlm(y ~ x1 + x2 + L(y, 1), data = df)         # تباطؤات</code></pre>
+    </div>
+
+    <div class="panel" data-prog="py">
+      <p class="prog-name">Python <span class="tag run">الحسابات في هذه المادة نُفِّذت هنا</span></p>
+      <pre class="code"><code>robust = m1.get_robustcov_results(cov_type="HC1")
+print(robust.summary())
+hac = m1.get_robustcov_results(cov_type="HAC", maxlags=2)
+
+wls = sm.WLS(df["y"], X, weights=1 / m1.fittedvalues**2).fit()
+
+from statsmodels.tsa.ardl import ARDL
+ardl = ARDL(df["y"], 1, df[["x1", "x2"]], order=1).fit()</code></pre>
+    </div>
+
+    <div class="panel" data-prog="gr">
+      <p class="prog-name">Gretl</p>
+      <pre class="code"><code>ols y 0 x1 x2 --robust        # على السلاسل الزمنية يعطي HAC تلقائيًا
+set hac_lag nw2               # تحديد تباطؤ Newey–West
+set force_hc on               # لإجبار HC بدل HAC
+ols y 0 x1 x2 --robust
+wls wt y 0 x1 x2              # تصحيح موزون</code></pre>
+    </div>
+
+    <div class="callout ok">
+      <h4>ما يجب أن يبقى بعد التصحيح</h4>
+      <ul>
+        <li>المعاملات نفسها لم تتغير إذا كان التصحيح في الأخطاء المعيارية وحدها. الذي يتغير هو الدلالة وحدود الثقة.</li>
+        <li>اذكر في البحث نوع الأخطاء المعيارية المستخدمة صراحة: «أخطاء معيارية متينة للتباين غير المتجانس (HC1)» أو «HAC بتباطؤ 2».</li>
+        <li>احتفظ بالنموذجين: الأصلي والمصحّح، في جدول واحد أو في ملحق.</li>
+        <li>لا تكرر التصحيح حتى «تظهر الدلالة». التصحيح يتبع التشخيص، لا النتيجة المرجوة.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="step" id="step-8" data-step="8">
+    <div class="step-head">
+      <span class="step-num">الخطوة 08</span>
+      <h2>الصياغة الأكاديمية للنتيجة</h2>
+      <button class="btn small print-step no-print" type="button" data-print-step="step-8">طباعة هذه الخطوة</button>
+    </div>
+    <p class="goal">الهدف: تحويل مخرجات البرنامج إلى جدول نظيف وفقرة نتائج قابلة للنشر، يعرف القارئ منها ما قُدِّر، وعلى أي بيانات، وبأي أخطاء معيارية.</p>
+
+    <h3>شكل الجدول الذي يُنشر</h3>
+    <p class="section-note">لا تنسخ صورة من نافذة البرنامج. ابنِ جدولًا واحدًا، وأشر تحته إلى كل ما يلزم لفهمه.</p>
+    <table class="tpl">
+      <thead>
+        <tr><th>المتغير</th><th>المعامل</th><th>الخطأ المعياري</th><th>قيمة t</th><th>القيمة الاحتمالية</th><th>الدلالة</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="lbl">x1</td><td>‹المعامل›</td><td>‹الخطأ›</td><td>‹t›</td><td>‹p›</td><td>*** / ** / *</td></tr>
+        <tr><td class="lbl">x2</td><td>‹المعامل›</td><td>‹الخطأ›</td><td>‹t›</td><td>‹p›</td><td>*** / ** / *</td></tr>
+        <tr><td class="lbl">الحد الثابت</td><td>‹المعامل›</td><td>‹الخطأ›</td><td>‹t›</td><td>‹p›</td><td>*** / ** / *</td></tr>
+        <tr><td class="lbl">عدد المشاهدات</td><td colspan="5">N</td></tr>
+        <tr><td class="lbl">R² / R² المعدل</td><td colspan="5">‹…› / ‹…›</td></tr>
+        <tr><td class="lbl">F و Prob(F)</td><td colspan="5">‹…› / ‹…›</td></tr>
+        <tr><td class="lbl">نوع الأخطاء المعيارية</td><td colspan="5">عادية / HC1 / HAC (تباطؤ …)</td></tr>
+      </tbody>
+    </table>
+    <p class="section-note">أسفل الجدول: مصدر البيانات وفترتها، وتحديد المتغيرات ووحداتها، ومستويات الدلالة: <code>* p&lt;0.10, ** p&lt;0.05, *** p&lt;0.01</code>، ونتائج التشخيص المختصرة.</p>
+
+    <h3>بنية فقرة النتائج</h3>
+    <ol>
+      <li><b>السؤال والنموذج:</b> ما الذي تقدّره، وما المتغير التابع والمستقلون، ولماذا هذه الصيغة.</li>
+      <li><b>البيانات:</b> المصدر، والفترة، وعدد المشاهدات، وأي معالجة أجريت (لوغاريتم، فروق، حذف).</li>
+      <li><b>النتيجة الرئيسة:</b> إشارة كل معامل وحجمه ودلالته، بالوحدات لا بالأرقام المجردة.</li>
+      <li><b>جودة التقدير:</b> R² وF، ثم نتائج التشخيص ونوع الأخطاء المعيارية بعد التصحيح.</li>
+      <li><b>الحدود:</b> ما لا يستطيعه النموذج: سببية، متغير محذوف، عينة قصيرة، تحفظ على التعميم.</li>
+    </ol>
+
+    <div class="callout read">
+      <h4>صيغة جاهزة للتعديل</h4>
+      <p>
+        «تشير نتائج التقدير إلى أن زيادة <span class="mono">x1</span> بوحدة واحدة ترتبط بتغيّر في
+        <span class="mono">y</span> بمقدار ‹المعامل› وحدة، مع ثبات العوامل الأخرى، وهي علاقة دالة إحصائيًا عند
+        مستوى ‹1% / 5% / 10%›. ويُفسِّر النموذج نحو ‹R²› من تباين <span class="mono">y</span> في عينة من
+        ‹N› مشاهدة بين ‹سنة البداية› و‹سنة النهاية›. ولم تظهر نتائج اختبارات
+        ‹التباين / الارتباط الذاتي / الطبيعية› ما يخالف افتراضات التقدير عند المستوى المعتاد، وقد قُدِّرت
+        الأخطاء المعيارية بطريقة ‹HC1 / HAC›.»
+      </p>
+      <p>احذف من الجملة كل ما لم تجرّه فعلًا. الجملة التي تصف اختبارًا لم تشغّله خطأ علمي لا مسألة أسلوب.</p>
+    </div>
+
+    <h3>من البرنامج إلى الجدول</h3>
+    <div class="panel" data-prog="ev">
+      <p class="prog-name">EViews</p>
+      <p>من نافذة المعادلة: <span class="path">Freeze</span> لتحويل المخرجات إلى كائن جدول، ثم <span class="path">Copy</span> واختر الصق في Word كـ <span class="path">RTF</span> أو <span class="path">EMF</span>. أو صدّر المعادلة إلى LaTeX من خيارات التصدير في EViews.</p>
+    </div>
+    <div class="panel" data-prog="st">
+      <p class="prog-name">Stata</p>
+      <pre class="code"><code>ssc install estout
+esttab m1 using results.rtf, replace ///
+  b(%9.3f) se(%9.3f) star(* 0.10 ** 0.05 *** 0.01) ///
+  stats(N r2_a F, labels("N" "Adj. R2" "F"))</code></pre>
+    </div>
+    <div class="panel" data-prog="sp">
+      <p class="prog-name">SPSS</p>
+      <p>انسخ جدول <span class="path">Coefficients</span> والصقه في Word (يُنسخ كجدول قابل للتنسيق)، أو <span class="path">File › Export</span> إلى Word أو Excel. ثم أعد تنسيقه يدويًا: احذف الأعمدة الزائدة ووحّد الفواصل العشرية.</p>
+    </div>
+    <div class="panel" data-prog="r">
+      <pre class="code"><code>library(modelsummary)
+modelsummary(m1, output = "results.docx",
+             stars = c("*" = .1, "**" = .05, "***" = .01))
+# أو: stargazer::stargazer(m1, type = "html", out = "results.html")</code></pre>
+    </div>
+    <div class="panel" data-prog="py">
+      <p class="prog-name">Python <span class="tag run">الحسابات في هذه المادة نُفِّذت هنا</span></p>
+      <pre class="code"><code>print(m1.summary().as_latex())        # جدول LaTeX
+m1.summary().tables[1]                # جدول المعاملات وحده
+# أو: from stargazer.stargazer import Stargazer
+#     Stargazer([m1]).render_html()</code></pre>
+    </div>
+    <div class="panel" data-prog="gr">
+      <p class="prog-name">Gretl</p>
+      <p>من نافذة النموذج: <span class="path">File › Save</span> أو نسخ الجدول كما هو، وللتصدير النصي:</p>
+      <pre class="code"><code>modprint --output=results.txt</code></pre>
+      <p>و<span class="path">View › LaTeX</span> في نافذة النموذج يعطيك جدولًا جاهزًا لـ LaTeX.</p>
+    </div>
+
+    <div class="callout fail">
+      <h4>أخطاء شائعة في الصياغة</h4>
+      <ul>
+        <li>عرض مخرجات البرنامج كاملة كما هي، بلا جدول منسّق ولا تفسير.</li>
+        <li>وصف الارتباط بأنه أثر سببي في بيانات مقطعية أو انحدار بلا تصميم تعرّف.</li>
+        <li>إخفاء عدد المشاهدات، أو ذكر R² وحده بلا F ولا تشخيص.</li>
+        <li>الكتابة بأن النموذج «يثبت» الفرضية: الانحدار لا يثبت، بل يقدّم دليلًا يتوقف على البيانات والصيغة.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="printing">
+    <h2>الطبع إلى PDF</h2>
+    <p class="section-note">الصفحة تحمل ورقة أنماط طباعة مستقلة: تُخفى القوائم والأزرار، وتُفتح كل الألواح، وتبدأ كل خطوة في صفحة جديدة.</p>
+    <ol>
+      <li><b>الدليل كاملًا:</b> الزر أعلى الصفحة، أو <span class="path">Ctrl+P</span> / <span class="path">Cmd+P</span>.</li>
+      <li><b>خطوة واحدة:</b> زر «طباعة هذه الخطوة» في رأس الخطوة. يُطبع كل ما في الخطوة من البرامج الستة، لأنه سياق واحد.</li>
+      <li>في نافذة الطبع اختر <b>Save as PDF</b>، والهوامش <b>Default</b>، وفعّل <b>Background graphics</b> إن أردت خطوط الجداول واضحة.</li>
+      <li>لطباعة برنامج واحد فقط: اختره من الشريط ثم اطبع الخطوة.</li>
+    </ol>
+  </section>
+
+</main>
+
+<footer class="bottom">
+  <div class="wrap">
+    <p>القسم 05 من مرجع الاقتصاد القياسي وتحليل البيانات · <a href="../index.html">فهرس المرجع</a> · <a href="../../index.html">الصفحة الرئيسية</a></p>
+    <p>الأوامر ومسارات القوائم مكتوبة لبرامجها كما هي في إصداراتها الحديثة (EViews 12+، Stata 17+، SPSS 27+، R 4.x، Python 3.10+، Gretl 2023+). راجع توثيق إصدارك عند اختلاف اسم نافذة أو خيار.</p>
+    <p>الحسابات الرقمية في هذه المادة نُفِّذت في Python وحده؛ الأقسام الأخرى تعليمية ولا تُعرض فيها مخرجات تشغيل.</p>
+    <p>المشرف على المستودع: د. أحمد صلاح · <bdi class="mono">ahmed814</bdi> · الكود تحت رخصة MIT.</p>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var progs = document.querySelectorAll("[data-set-prog]");
+    function setProg(name) {
+      document.body.setAttribute("data-prog", name);
+      progs.forEach(function (b) {
+        b.setAttribute("aria-pressed", b.getAttribute("data-set-prog") === name ? "true" : "false");
+      });
+      try { localStorage.setItem("guide-prog", name); } catch (e) {}
+    }
+    progs.forEach(function (b) {
+      b.addEventListener("click", function () { setProg(b.getAttribute("data-set-prog")); });
+    });
+    try {
+      var saved = localStorage.getItem("guide-prog");
+      if (saved && document.querySelector('[data-set-prog="' + saved + '"]')) setProg(saved);
+    } catch (e) {}
+
+    var allBtn = document.getElementById("print-all");
+    if (allBtn) allBtn.addEventListener("click", function () {
+      document.body.removeAttribute("data-print");
+      document.querySelectorAll(".step.printing").forEach(function (s) { s.classList.remove("printing"); });
+      window.print();
+    });
+
+    document.querySelectorAll("[data-print-step]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var id = btn.getAttribute("data-print-step");
+        document.querySelectorAll(".step.printing").forEach(function (s) { s.classList.remove("printing"); });
+        var step = document.getElementById(id);
+        if (step) step.classList.add("printing");
+        document.body.setAttribute("data-print", "one");
+        window.print();
+      });
+    });
+
+    window.addEventListener("afterprint", function () {
+      document.body.removeAttribute("data-print");
+      document.querySelectorAll(".step.printing").forEach(function (s) { s.classList.remove("printing"); });
+    });
+  })();
+</script>
+
+</body>
+</html>
