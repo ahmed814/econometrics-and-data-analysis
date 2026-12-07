@@ -2,7 +2,7 @@
 
 ## البنك الدولي، مؤشرات التنمية العالمية
 
-كل الأرقام في `datasets/` مسحوبة من واجهة البنك الدولي البرمجية:
+كل الأرقام الاقتصادية للدول في `datasets/` مسحوبة من واجهة البنك الدولي البرمجية:
 
 ```
 https://api.worldbank.org/v2/country/{ISO3}/indicator/{CODE}?format=json&date=1990:2025
@@ -17,6 +17,18 @@ https://api.worldbank.org/v2/country/DZA;BHR;COM;.../indicator/{CODE}?format=jso
 - الترخيص: CC BY 4.0 مع الشروط الإضافية للبنك الدولي: https://www.worldbank.org/ext/en/legal/terms-conditions/datasets
 - صيغة الإسناد: The World Bank: World Development Indicators: [اسم المؤشر]. Retrieved 7 December 2026 from https://api.worldbank.org/v2/
 - تاريخ السحب: 7 ديسمبر 2026، وأحدث تحديث للمصدر وقتها: 11 نوفمبر 2026.
+
+## إدارة معلومات الطاقة الأمريكية (EIA) عبر FRED
+
+سلسلة سعر النفط في `datasets/brent_daily.csv` من هذه الواجهة:
+
+```
+https://fred.stlouisfed.org/graph/fredgraph.csv?id=DCOILBRENTEU
+```
+
+- السلسلة: Europe Brent Spot Price FOB، بالدولار للبرميل، يومية من 1987-05-20.
+- الترخيص: الملكية العامة (بيانات حكومية أمريكية)، والإسناد إلى EIA/FRED مستحسن.
+- تاريخ السحب: 7 ديسمبر 2026. الصفوف بقيمة `.` (أيام بلا تقييم) حُذفت، ولم تُملأ.
 
 ## ما يجب أن تعرفه عن هذه المؤشرات قبل أن تستخدمها
 
