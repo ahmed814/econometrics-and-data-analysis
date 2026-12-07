@@ -11,6 +11,7 @@
 | `ch07_autocorrelation/` | 7: الارتباط الذاتي والسلاسل الزمنية | [`07_autocorrelation_egypt.ipynb`](ch07_autocorrelation/07_autocorrelation_egypt.ipynb) |
 | `ch08_cointegration/` | 8: التكامل المشترك ونموذج ARDL | [`08_ardl_fdi_unemployment.ipynb`](ch08_cointegration/08_ardl_fdi_unemployment.ipynb) |
 | `ch09_panel_data/` | 9: البيانات اللوحية: FE وRE وHausman | [`09_panel_fe_re_arab.ipynb`](ch09_panel_data/09_panel_fe_re_arab.ipynb) |
+| `ch10_panel_gmm/` | 10: GMM الديناميكي للبيانات اللوحية | [`10_gmm_dynamic_panel.ipynb`](ch10_panel_gmm/10_gmm_dynamic_panel.ipynb) |
 | `solved/` | تمارين محلولة من الطلبة | كل دفتر في مجلد فصله |
 
 كل دفتر يعمل بلا إنترنت، ويقرأ بياناته من `datasets/`. طريقة التشغيل في [README الرئيسي](../README.md)، وقواعد الكتابة في [`docs/notebook-guide.md`](../docs/notebook-guide.md).
