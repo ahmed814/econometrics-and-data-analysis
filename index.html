@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الاقتصاد القياسي وتحليل البيانات — دفاتر بالعربية</title>
+<meta name="description" content="مستودع تعليمي مفتوح لمادة الاقتصاد القياسي: دفاتر Jupyter بالعربية على بيانات مصر والدول العربية، مع تمارين محلولة يضيفها الطلبة.">
+<style>
+  :root {
+    --bg: #fbfaf7;
+    --surface: #ffffff;
+    --ink: #17222b;
+    --muted: #5d6b76;
+    --line: #e2ded6;
+    --accent: #14507a;
+    --accent-soft: #e8eff5;
+    --gold: #a2762a;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #11171c;
+      --surface: #18212a;
+      --ink: #eef2f5;
+      --muted: #a2b0bb;
+      --line: #2a3641;
+      --accent: #7db6dd;
+      --accent-soft: #1d2c38;
+      --gold: #d4a95c;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Segoe UI", "Noto Naskh Arabic", "Geeza Pro", Tahoma, system-ui, sans-serif;
+    line-height: 1.85;
+    font-size: 17px;
+  }
+  .wrap { max-width: 940px; margin: 0 auto; padding: 0 22px; }
+  header {
+    border-bottom: 1px solid var(--line);
+    background: linear-gradient(180deg, var(--accent-soft), transparent);
+    padding: 58px 0 42px;
+  }
+  .kicker {
+    margin: 0 0 10px;
+    color: var(--gold);
+    font-size: 0.82rem;
+    letter-spacing: 0.04em;
+    font-weight: 600;
+  }
+  h1 { margin: 0 0 14px; font-size: 2.15rem; line-height: 1.35; letter-spacing: -0.01em; }
+  .lede { margin: 0 0 24px; color: var(--muted); font-size: 1.05rem; max-width: 46em; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 0; }
+  .btn {
+    display: inline-block;
+    padding: 10px 20px;
+    border-radius: 8px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink);
+    text-decoration: none;
+    font-size: 0.95rem;
+    font-weight: 600;
+    transition: transform 0.12s ease, border-color 0.12s ease;
+  }
+  .btn:hover { transform: translateY(-1px); border-color: var(--accent); }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  @media (prefers-color-scheme: dark) { .btn.primary { color: #0d1319; } }
+  main { padding: 46px 0 20px; }
+  section { margin-bottom: 52px; }
+  h2 {
+    font-size: 1.32rem;
+    margin: 0 0 6px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--line);
+  }
+  .section-note { color: var(--muted); font-size: 0.95rem; margin: 12px 0 22px; }
+  .stats { display: flex; flex-wrap: wrap; gap: 28px; margin: 26px 0 0; padding: 0; list-style: none; }
+  .stats li { display: flex; flex-direction: column; }
+  .stats b { font-size: 1.5rem; color: var(--accent); line-height: 1.2; }
+  .stats span { color: var(--muted); font-size: 0.88rem; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 20px 20px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .card .num {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--gold);
+    letter-spacing: 0.05em;
+  }
+  .card h3 { margin: 0; font-size: 1.06rem; line-height: 1.5; }
+  .card p { margin: 0; color: var(--muted); font-size: 0.92rem; }
+  .card a { margin-top: 6px; color: var(--accent); font-weight: 600; text-decoration: none; font-size: 0.92rem; }
+  .card a:hover { text-decoration: underline; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.94rem; }
+  th, td { text-align: right; padding: 11px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--muted); font-weight: 600; font-size: 0.86rem; }
+  code, .mono {
+    font-family: "SF Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+    font-size: 0.86em;
+    direction: ltr;
+    unicode-bidi: isolate;
+    background: var(--accent-soft);
+    padding: 1px 5px;
+    border-radius: 4px;
+  }
+  .chips { display: flex; flex-wrap: wrap; gap: 9px; margin: 0; padding: 0; list-style: none; }
+  .chips li {
+    border: 1px dashed var(--line);
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-size: 0.9rem;
+    color: var(--muted);
+  }
+  ol.steps { padding-inline-start: 22px; margin: 0; }
+  ol.steps li { margin-bottom: 10px; }
+  footer {
+    border-top: 1px solid var(--line);
+    padding: 26px 0 44px;
+    color: var(--muted);
+    font-size: 0.88rem;
+  }
+  footer p { margin: 6px 0; }
+  a { color: var(--accent); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <p class="kicker">مستودع تعليمي مفتوح · Econometrics &amp; Data Analysis</p>
+    <h1>الاقتصاد القياسي وتحليل البيانات</h1>
+    <p class="lede">
+      دفاتر Jupyter بالعربية، على بيانات حقيقية لمصر والدول العربية، مع تمارين محلولة يضيفها الطلبة والباحثون
+      عبر <bdi>pull&nbsp;requests</bdi>. تفتح الدفتر، تشغّله، وتفهم ما يفعله كل سطر.
+    </p>
+    <p class="actions">
+      <a class="btn primary" data-repo href="https://github.com/ahmed814/econometrics-and-data-analysis">المستودع على GitHub</a>
+      <a class="btn" data-contrib href="https://github.com/ahmed814/econometrics-and-data-analysis/blob/main/CONTRIBUTING.md">كيف تساهم</a>
+    </p>
+    <ul class="stats">
+      <li><b>3</b><span>دفاتر جاهزة</span></li>
+      <li><b>2</b><span>مجموعتا بيانات</span></li>
+      <li><b>36</b><span>سنة بيانات مصرية</span></li>
+      <li><b>22</b><span>دولة عربية</span></li>
+    </ul>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section>
+    <h2>الفصول الجاهزة</h2>
+    <p class="section-note">كل دفتر يعمل بلا إنترنت، ويقرأ بياناته من مجلد <code>datasets/</code> داخل المستودع</p>
+    <div class="grid">
+      <article class="card">
+        <span class="num">الفصل 1</span>
+        <h3>البيانات في الاقتصاد القياسي</h3>
+        <p>قراءة ملف CSV، والقيم الناقصة، والإحصاء الوصفي، والرسم الزمني، والفرق بين الارتباط والعلاقة.</p>
+        <a data-nb="notebooks/ch01_introduction/01_exploring_egypt_macro.ipynb" href="notebooks/ch01_introduction/01_exploring_egypt_macro.ipynb">افتح الدفتر ←</a>
+      </article>
+      <article class="card">
+        <span class="num">الفصل 3</span>
+        <h3>الانحدار الخطي البسيط</h3>
+        <p>قانون أوكن على بيانات مصر: تقدير المعامل، وقراءة جدول الانحدار، وفحص البواقي، وتصحيح الأخطاء المعيارية.</p>
+        <a data-nb="notebooks/ch03_simple_regression/03_okun_law_egypt.ipynb" href="notebooks/ch03_simple_regression/03_okun_law_egypt.ipynb">افتح الدفتر ←</a>
+      </article>
+      <article class="card">
+        <span class="num">الفصل 8</span>
+        <h3>التكامل المشترك ونموذج ARDL</h3>
+        <p>الاستثمار الأجنبي المباشر والبطالة: جذر الوحدة، واختبار Engle–Granger، وARDL، وصيغة تصحيح الخطأ.</p>
+        <a data-nb="notebooks/ch08_cointegration/08_ardl_fdi_unemployment.ipynb" href="notebooks/ch08_cointegration/08_ardl_fdi_unemployment.ipynb">افتح الدفتر ←</a>
+      </article>
+    </div>
+  </section>
+
+  <section>
+    <h2>البيانات</h2>
+    <p class="section-note">ملفان صغيران، محفوظان داخل المستودع، فلا يحتاج أي دفتر إلى تحميل من الإنترنت.</p>
+    <table>
+      <thead>
+        <tr><th>الملف</th><th>التغطية</th><th>الصفوف</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>egypt_macro_annual.csv</code></td>
+          <td>مصر، سلاسل سنوية 1990–2025</td>
+          <td>36</td>
+        </tr>
+        <tr>
+          <td><code>arab_countries_cross_section.csv</code></td>
+          <td>22 دولة عربية، أحدث سنة متاحة لكل مؤشر</td>
+          <td>22</td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="section-note">
+      المصدر: البنك الدولي، مؤشرات التنمية العالمية، بسحب بتاريخ 7 ديسمبر 2026، بموجب رخصة <bdi>CC&nbsp;BY&nbsp;4.0</bdi>.
+      تعريف المتغيرات ورموز المؤشرات في
+      <a data-doc="datasets/README.md" href="datasets/README.md">ملف البيانات</a>.
+    </p>
+  </section>
+
+  <section>
+    <h2>خريطة الطريق</h2>
+    <p class="section-note">فصول قيد الإعداد، ومساهمات الطلبة فيها مرحّب بها. كل فصل له مجلد باسمه داخل <code>notebooks/</code></p>
+    <ul class="chips">
+      <li>2 · الإحصاء الوصفي</li>
+      <li>4 · الانحدار المتعدد</li>
+      <li>5 · اختبارات التشخيص</li>
+      <li>6 · المتغيرات الصورية</li>
+      <li>7 · السكون والانحدار الزائف</li>
+      <li>9 · نماذج VAR</li>
+      <li>10 · بيانات البانل</li>
+      <li>11 · النماذج الثنائية</li>
+      <li>12 · تطبيقات مصرية</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>كيف تساهم</h2>
+    <ol class="steps">
+      <li>اعمل <strong>fork</strong> للمستودع على GitHub.</li>
+      <li>أضف دفترك في <code>notebooks/solved/chNN_&lt;slug&gt;/</code> باسم <code>exNN-M_&lt;topic&gt;_&lt;username&gt;.ipynb</code>.</li>
+      <li>شغّل الدفتر من أوله إلى آخره (Kernel ← Restart &amp; Run All).</li>
+      <li>افتح <strong>pull request</strong> واملأ النموذج.</li>
+    </ol>
+    <p class="section-note">
+      الشروط الكاملة لما يُقبل وما لا يُقبل في
+      <a data-contrib2 href="https://github.com/ahmed814/econometrics-and-data-analysis/blob/main/CONTRIBUTING.md">دليل المساهمة</a>،
+      ولا تعرف git؟ أرسل دفترك في
+      <a data-issue href="https://github.com/ahmed814/econometrics-and-data-analysis/issues/new/choose">issue جديدة</a>
+      وسأساعدك في تحويله إلى pull request.
+    </p>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>الكود والدفاتر تحت رخصة MIT. بيانات البنك الدولي تبقى تحت رخصة CC BY 4.0 ولأصحابها.</p>
+    <p>المشرف على المستودع: د. أحمد صلاح · <bdi class="mono">ahmed814</bdi></p>
+  </div>
+</footer>
+
+<script>
+  // A single place to change if the repository is renamed or moved.
+  const OWNER = "ahmed814";
+  const REPO = "econometrics-and-data-analysis";
+  const BRANCH = "main";
+  const base = `https://github.com/${OWNER}/${REPO}`;
+
+  document.querySelectorAll("[data-repo]").forEach(a => { a.href = base; });
+  document.querySelectorAll("[data-contrib]").forEach(a => { a.href = `${base}/blob/${BRANCH}/CONTRIBUTING.md`; });
+  document.querySelectorAll("[data-contrib2]").forEach(a => { a.href = `${base}/blob/${BRANCH}/CONTRIBUTING.md`; });
+  document.querySelectorAll("[data-issue]").forEach(a => { a.href = `${base}/issues/new/choose`; });
+  document.querySelectorAll("[data-nb]").forEach(a => { a.href = `${base}/blob/${BRANCH}/${a.dataset.nb}`; });
+  document.querySelectorAll("[data-doc]").forEach(a => { a.href = `${base}/blob/${BRANCH}/${a.dataset.doc}`; });
+</script>
+
+</body>
+</html>
