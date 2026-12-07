@@ -8,6 +8,7 @@
 | `ch04_multiple_regression/` | 4: الانحدار المتعدد | [`04_multiple_regression_egypt_arab.ipynb`](ch04_multiple_regression/04_multiple_regression_egypt_arab.ipynb) |
 | `ch05_dummies_interactions/` | 5: المتغيرات الوهمية والتفاعلات | [`05_dummies_interactions_arab_egypt.ipynb`](ch05_dummies_interactions/05_dummies_interactions_arab_egypt.ipynb) |
 | `ch06_heteroskedasticity/` | 6: التغاير غير المتجانس والأخطاء المعيارية | [`06_heteroskedasticity_robust_se.ipynb`](ch06_heteroskedasticity/06_heteroskedasticity_robust_se.ipynb) |
+| `ch07_autocorrelation/` | 7: الارتباط الذاتي والسلاسل الزمنية | [`07_autocorrelation_egypt.ipynb`](ch07_autocorrelation/07_autocorrelation_egypt.ipynb) |
 | `ch08_cointegration/` | 8: التكامل المشترك ونموذج ARDL | [`08_ardl_fdi_unemployment.ipynb`](ch08_cointegration/08_ardl_fdi_unemployment.ipynb) |
 | `solved/` | تمارين محلولة من الطلبة | كل دفتر في مجلد فصله |
 
