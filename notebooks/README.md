@@ -25,6 +25,7 @@
 | `ch21_ml_time_series/` | 21: السلاسل الزمنية بالتعلم الآلي | [`21_ml_time_series_brent.ipynb`](ch21_ml_time_series/21_ml_time_series_brent.ipynb) |
 | `ch22_language_models/` | 22: النماذج اللغوية في البحث الاقتصادي | [`22_language_models_econ_research.ipynb`](ch22_language_models/22_language_models_econ_research.ipynb) |
 | `ch23_text_analysis/` | 23: تحليل النصوص والبيانات غير المهيكلة | [`23_text_unstructured_arabic.ipynb`](ch23_text_analysis/23_text_unstructured_arabic.ipynb) |
+| `ch24_survey_weights/` | 24: تصميم المسوح والأوزان | [`24_survey_design_weights_arab_panel.ipynb`](ch24_survey_weights/24_survey_design_weights_arab_panel.ipynb) |
 | `solved/` | تمارين محلولة من الطلبة | كل دفتر في مجلد فصله |
 
 كل دفتر يعمل بلا إنترنت، ويقرأ بياناته من `datasets/`. طريقة التشغيل في [README الرئيسي](../README.md)، وقواعد الكتابة في [`docs/notebook-guide.md`](../docs/notebook-guide.md).
